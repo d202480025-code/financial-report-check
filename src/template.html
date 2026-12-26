@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; frame-src blob:; base-uri 'none'; form-action 'none'">
+<title>先胜后战 01 · 财报快速筛查</title>
+<style>@@css</style>
+<header><div class="wrap top">
+<a class="brand" href="#motive"><svg width="34" height="34" viewBox="0 0 36 36" aria-hidden="true"><rect x="1" y="1" width="34" height="34" rx="9" fill="#a84b17"/><path d="M9 10h18M9 17h10M9 24h6M19 23l3 3 6-8" stroke="#fffaf1" stroke-width="2.3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span>先胜后战<small>第 01 期 · 财报快速筛查</small></span></a>
+<nav aria-label="四章导览"><a href="#motive"><i>01</i>基础知识</a><a href="#lab"><i>02</i>包子铺</a><a href="#cases"><i>03</i>历史复盘</a><a href="#reports"><i>04</i>实战牧原</a></nav><button id="restart" title="清空本章选择与展开状态">↺ 本章复位</button></div></header>
+<main class="wrap">
+<noscript>请用允许 JavaScript 的浏览器打开本页，以查看互动内容和附件。</noscript>
+
+<section id="motive">
+<div class="kicker">01　/　选股第一关　·　财报快速筛查</div>
+<h1>猪价跌下去，哪家公司能熬过去？</h1>
+<p class="intro">研究牧原和猪周期，我最关心的是企业能不能撑过低谷。估值要看利润，还债得靠现金。可要是这两个数靠不住呢？</p>
+<div id="audit" class="auditBox"><h2>先读审计意见</h2><p><b>标准无保留意见</b>　会计师认为整份报表在所有重大方面公允反映了企业的财务状况、经营成果和现金流。审计提供合理保证，仍有重大问题未被发现的可能。</p>
+<details><summary>哪三类意见先排除？无保留还要看什么？</summary>
+<p><b>保留意见</b>　有重大错报，或关键证据不足，影响或可能影响重大，但范围有限。例如一批库存无法核实，影响集中在这部分。</p>
+<p><b>否定意见</b>　已经取得足够证据，确认错报重大且影响广泛，整份报表无法公允反映实际情况。</p>
+<p><b>无法表示意见</b>　关键证据拿不到，可能影响重大且广泛，无法对整份报表发表意见。</p><small>本期只保留标准无保留。遇到强调事项段或与持续经营相关的重大不确定性段，即使意见仍为无保留，也暂时排除。仅列关键审计事项不会触发这条规则。<br>这是本期的个人初筛规则。单凭审计意见无法认定造假，财报审计和内控审计也要分清。　<a target="_blank" rel="noopener" href="https://www.cicpa.org.cn/xxfb/news/201904/W020210118391048604568.pdf">审计准则 1502 应用指南 ↗</a></small></details></div>
+<div class="paper quiz" id="quiz">
+<div><div class="kicker">先猜一猜　·　财务报表审计</div>
+<h2>这四份报告里，有几份拿到了<br class="wide">标准无保留意见？</h2>
+<div id="choices" class="actions" aria-label="选择份数"></div></div>
+<div id="docs"></div>
+<div id="result" role="status" hidden></div>
+</div>
+
+
+<div id="reading"><h2>拿一笔生意，读两遍账</h2><div class="reads"><article><span>01　正常生意怎么记</span><h3>《手把手教你读财报》</h3>唐朝　·　先把交货、欠款和收钱放回三张表，看看同一笔销售在每张表里长什么样。</article><article><span>02　如果数字失真</span><h3>《财务诡计》</h3>谢里特等　·　倒过来查。如果先收钱、后交货，账上的收入是哪一天确认的？</article></div>
+<div class="actions"><button data-file="审计意见原页.pdf">↓ 四份审计原页</button><button data-file="四章知识卡.pdf">↓ 四章知识卡</button><a href="https://github.com/d202480025-code/financial-report-check/tree/main/reports" target="_blank" rel="noopener">查阅原报 ↗</a></div></div></section><section id="lab" hidden>
+<div class="kicker">02　/　包子铺　·　单笔练习，单位为元</div><h1>30 元的包子，赚了 20 元，钱呢？</h1>
+<div id="mini"><p>老板投入 100，借款 100，买设备 100，买面粉 20。用掉 10 元面粉，卖出并交付 30 元包子，实收 20 元，顾客欠 10 元。</p><div class="paper" id="prediction"><h2>顾客现在付清欠款，利润会怎样？</h2><p>包子已经交付。只改变收款时间，其他条件不变。</p><div class="actions" id="shopVote"></div></div>
+<div class="paper" id="ledger" hidden>
+<div class="verdict" id="shopAnswer"></div>
+<div class="between first"><h2>拖动滑块，改变实收金额</h2><button id="reset">恢复收款 20 元</button></div>
+<div class="between pay"><label for="paid">实收 <b id="got"></b> 元</label><span>赊账 <b id="owed"></b> 元</span></div>
+<input type="range" aria-label="实收金额（元）" min="0" max="30" value="20" id="paid">
+<div class="between scale"><span>0 元 · 全部赊账</span><span>30 元 · 全部收回</span></div>
+<div id="statements" aria-live="polite"></div>
+<div class="callout" id="lesson"></div>
+</div>
+
+<p class="note">简化练习，单位为元，期初为零，不计人工、税费、利息和折旧。买面粉付了 20 元，只有用掉的 10 元计入成本。</p>
+</div>
+
+<div id="annual" class="auditBox"><div class="kicker">换成年账　/　以下是独立示例，单位为万元</div><h2>一年赚了 100 万，为什么想报成 300 万？</h2>
+<p>全年卖出 1,200，实际收回 1,000，剩下 200 还没收回。另收到明年早餐预付款 60，所以一共收了 1,060。扣掉当期成本和费用合计 1,100，利润是 100。</p>
+<p>投资人和店长约定，年末发奖金前利润达到 300 万元，店长就能拿 30 万元奖金。不足 300 万就拿不到。</p></div>
+<div class="paper" id="targetBox">
+<div class="between first"><h2>离门槛还有多远？</h2><button id="restore">恢复 100 万</button></div>
+<div class="stats"><div>真实利润<strong id="actual"></strong></div><div>距离门槛<strong id="gap"></strong></div><div>应得奖金<strong id="award"></strong></div></div>
+<div class="track"><div id="achieved"></div><span></span></div>
+<input id="profit" type="range" min="0" max="400" value="100" aria-label="假设实际利润，万元">
+<div class="axis"><span>0</span><b>300 万 · 奖金门槛</b><span>400 万</span></div>
+<div id="bonusPick" class="actions"><button>试试 299 万</button><button>再看 300 万</button></div><p class="note">从 299 万到 300 万，奖金会多多少？本例考核看发奖前利润，奖金另计。</p>
+</div>
+
+<div id="tri"><h2>舞弊三角　·　谁有动机，谁有机会？</h2>
+<div class="methods"><div><b>动机</b><span>差一万就能拿三十万，谁最着急？</span></div><div><b>机会</b><span>签收和记账都归老板管，谁能独立复核？</span></div><div><b>自我合理化</b><span>“明年肯定能卖掉，今年先算也一样吧？”</span></div></div></div>
+<details class="panel" id="types"><summary>换成上市、融资、对赌、股权激励或债务危机呢？</summary><p class="note">以下都是假设。点一种压力，看看谁受益、谁能影响数字。</p><div id="pressure" class="tabs"></div>
+<div id="why"></div>
+</details>
+<div class="paper" id="mb"><div class="kicker">真实协议　/　闽保信息 · 2019 年归母净利润</div>
+<h2>承诺至少赚 1,500 万，差一点会怎样？</h2>
+<p>恒久科技收购闽保信息。原股东林章威承诺，业绩不足要按约支付现金补偿。<a href="https://static.cninfo.com.cn/finalpage/2019-11-02/1207060769.PDF#page=7" target="_blank" rel="noopener">协议条款第 7 页 ↗</a></p>
+<div id="mbAnswer"></div></div>
+<h2 id="eight">回到包子铺，哪张表会留下痕迹？</h2>
+<p>每次都从真实利润 100 万出发，只改一项。八项不相加。</p><details id="overview" class="panel"><summary>八项总览 · 选一行推演</summary><div id="overviewRows"></div></details>
+<div id="bench">
+<div class="between first"><select id="op" aria-label="选择推演项目"></select><button id="oneReset">复位本项</button></div>
+<div id="board"></div>
+</div>
+</section><section id="cases" hidden>
+<div class="kicker">03　/　五案回到曝光前</div>
+<h1>先不看公司名，你会查哪笔账？</h1>
+<p class="intro">假设我们回到披露当天。只看一份匿名材料，先写下自己的疑问，再让 AI 单独查一次，最后对照后来查明的事实。</p>
+<div class="auditBox"><div class="between first"><b>用 Skill 复盘　·　十问，百项检查</b><button data-file="财务造假分析工具-HTML报告版.zip">↓ 下载工具 ZIP</button></div><details id="firstLoad"><summary>第一步 · 解压、复制初始提示词，交给 AI 助手</summary><p>解压后用支持本地读写的 AI 助手打开整个目录。先读取工具说明和规则，确认安装或本次加载成功，再给公司名或代码。查看「财报原件」目录，核对公司、公告日期与下载来源。</p><p id="firstPrompt" class="snippet">请读取当前解压目录中的 check-financial-reports/SKILL.md，自行安装或加载并核验。收到公司名或代码后，优先查“财报原件”，自动补齐并归档可取得的官方原件。用十个通俗问题带我看财报，按指定截止日逐项查完后台百项，没给日期就用实际查询时点。最后只给我一份能用浏览器打开的 HTML 报告，列全疑点和出处、正常解释、具体怎么继续查、哪些结果会改变判断，并附可复制的追问和百项记录。</p><button data-copy="firstPrompt">复制初始提示词</button><p class="note">无本地权限的聊天窗口不能自动安装或归档，请手动提供材料。网页本身不运行 AI。</p></details>
+</div>
+<details class="setup"><summary>为什么要匿名？把金额缩到 13.9% 有什么用？</summary>
+<p>尽量减少公司名和原金额唤起的旧记忆。甲版保留当时年报的节选，隐去主体和年份，金额乘 0.139 后舍入。原有实物量、股数和比例不变。别拿缩放金额去算真实单价。</p>
+<p>对照时，乙版只恢复原金额，丙版在乙版基础上再恢复主体。比较甲乙看金额影响，比较乙丙看名称影响。每版都用独立空白对话，只给一份材料。</p>
+<p>节选本身会引导注意力。关闭联网和历史引用也抹不掉模型训练时的记忆，猜中公司不能证明查出了问题。这里只提供甲版。</p></details>
+<div class="paper">
+<div class="between first"><div class="tabs" id="caseTabs" aria-label="选择匿名材料"></div><button id="caseReset">重做本案</button></div>
+<div class="between"><h2 id="caseTitle"></h2><button class="primary" id="caseDownload">↓ 下载单案甲版 TXT</button></div>
+<div id="materials"></div>
+<details id="fulltext"><summary>展开这份甲版的全部资料</summary><pre id="raw"></pre></details>
+<label class="question" for="myIdea">你会先查哪一行？什么情况能解释它？</label>
+<textarea id="myIdea" rows="2" placeholder="可以先口头判断，或在这里记一句。切案或复位时清空。" autocomplete="off"></textarea>
+<details class="step" id="ai"><summary><i>01</i> 保留自己的判断，让 AI 独立初筛</summary>
+<p>另开空白对话，只加载同一 Skill 和当前甲版。关闭联网、共享记忆与历史引用，固定模型和设置。别把自己的猜测发给它。</p>
+<p class="snippet" id="ask">@@ask</p><button data-copy="ask">复制统一首问</button><p class="note">保存第一次回答、时间和读取范围，追问另记。对照它引用的行名和原数，找出你们判断不同的地方。</p>
+</details>
+<div id="story"></div><details id="caseMotive"><summary>查回动机 · 材料能证明谁受益吗？</summary><p>把收入、现金或存货的线索与具体考核条款配对。甲版节选没有提供完整门槛、受益人和权限记录，不能凭风险信号反推出动机。</p><a href="#ten">跳到十项核对 →</a></details>
+</div>
+<p class="note">来源限当时可读的公开材料。揭晓后再对照原报和监管披露。普通读者未必能取得银行回函、交付单或船只航迹，缺证时保留疑问。</p>
+<div id="ten"><div class="kicker">五案小结　/　十问清单</div><h2>下一份年报，先查哪一行？</h2><div class="paper checks"><div id="checkmenu"></div><div id="review"></div></div>
+</div></section><section id="reports" hidden>
+<div class="kicker">04　/　回到猪周期选股</div>
+<h1>牧原哪些数字值得再查？</h1>
+<p class="intro">截至 2026 年 4 月 30 日。先看应收，再算考核门槛，最后单拆第四季。</p>
+<div class="try"><button data-report class="primary">打开牧原完整示例报告 ↗</button><button id="own">换成我的持股 →</button></div>
+<div id="try"><h2>让 AI 找出处、复算。自己查证据。</h2>
+<div class="paper helper"><div class="between first"><h2>财务造假分析工具 · HTML报告版</h2><button class="primary" data-file="财务造假分析工具-HTML报告版.zip">↓ 下载工具 ZIP</button></div>
+<details id="install"><summary>第一步 · 解压、复制初始提示词，交给 AI 助手</summary><p>解压后用支持本地读写的 AI 助手打开整个目录。先读取工具说明和规则，确认安装或本次加载成功，再给公司名或代码。查看「财报原件」目录，核对公司、公告日期与下载来源。</p><p id="prompt" class="snippet">请读取当前解压目录中的 check-financial-reports/SKILL.md，自行安装或加载并核验。收到公司名或代码后，优先查“财报原件”，自动补齐并归档可取得的官方原件。用十个通俗问题带我看财报，按指定截止日逐项查完后台百项，没给日期就用实际查询时点。最后只给我一份能用浏览器打开的 HTML 报告，列全疑点和出处、正常解释、具体怎么继续查、哪些结果会改变判断，并附可复制的追问和百项记录。</p><button data-copy="prompt">复制初始提示词</button><p class="note">无本地权限的聊天窗口不能自动安装或归档，请手动提供材料。网页本身不运行 AI。</p></details>
+<hr><label for="company">输入公司名或代码，生成给助手的下一句话</label>
+<div class="try"><input id="company" maxlength="70" autocomplete="off" placeholder="如 002714 或牧原股份"><button id="make" class="primary">生成问题</button></div>
+<div id="made" hidden><p id="request" class="snippet"></p><button data-copy="request">复制问题</button></div>
+<p class="note">本页仅生成文字，不上传输入，不在线分析。把问题发给已加载工具的助手，再打开它生成的 HTML。</p></div>
+<div class="paper" id="sample"><div class="kicker">按原件复核一次</div>
+<h2>报告说应收涨得快。先去哪儿核？</h2>
+<p>打开示例找 Q005。对上 2025 年报第 110 页的应收账款，再翻第 114 页看营业收入。</p>
+<div class="try"><button data-report>打开完整报告 ↗</button><div id="sampleLinks"></div></div>
+<p class="snippet" id="probe">请按原报逐项列出两年应收净额和收入，复算增幅。哪些客户拉长了账期？期后收款能否支持正常解释？查不到的证据请明确标出。</p>
+<button data-copy="probe">复制追问</button>　<button id="toQ">在本页复算 Q005 →</button></div>
+</div><div class="paper" id="study"><div class="tabs" id="qTabs"><button>Q005　应收增长</button><button>Q006　收入门槛</button><button>Q002　第四季收现</button></div><div id="qBody"></div></div>
+<details class="panel" id="depth"><summary>这份示例查到哪儿？</summary>牧原保留首轮 38 项记录，补查余下 62 项。其中 24 项核合、12 项追查、20 项待证、6 项未触发。百项都有记录，证据仍有缺口。多个问题可能指向同一件事。</details>
+<h2 id="peers">其他六家，能比到哪一步？</h2>
+<p>这六家只做部分指标核对，未逐家跑完百项。下表从 2025 年合并报表取经营净现金流和营业收入，点数字查原页。</p>
+<div id="peerTable" class="paper"></div><p class="note">单位为亿元。营业收入不含单列的利息收入。业务组合、账期和备货节奏各异，比值不能用来给造假风险排名。</p>
+<details id="annual" class="panel"><summary>再比两家 · 全年卖货多收了钱，经营净额一定更多吗？</summary><div class="paper">
+<div class="between first"><div class="tabs" id="companies"><button>牧原股份</button><button>巨星农牧</button></div><small>全年 · 人民币亿元</small></div>
+<div id="comparison" aria-live="polite"></div>
+</div>
+</details><div class="between"><h2>七家猪企，十四份原报</h2><small>巨潮资讯 · PDF</small></div>
+<div class="paper directory"><div id="links"></div></div>
+
+<details class="panel" id="restated"><summary>回到第 10 问 · 温氏上一年的营收怎么变了？</summary><p id="wen"></p><a id="backTen" href="#ten">回到第 10 问 →</a></details>
+<p class="note">全文、资产、利润、现金分别打开官方年报和合并三表。跨公司比较要先对齐期间、合并范围、单位和追溯调整，不能用现金流绝对额给企业排风险。</p>
+<div id="closing"><h2>换成自己的持股，什么会改变判断？</h2>
+<div class="methods"><div><b>经营承压</b><span>低价持续、现金流转弱，先重算可用现金能覆盖多久的支出和到期债务。</span></div><div><b>数字有疑问</b><span>记录原页与差额，列出正常解释。缺独立证据，就把这个假设标为待核。</span></div><div><b>造假已经证实</b><span>核对权威认定的主体、期间和科目，受影响的数据暂停用于估值，查更正报告。</span></div></div>
+<p>这一步只决定哪些数字可以继续用。分清已经核实的事实、能解释的变化和仍缺的证据。接下来再问，一家公司到底赚了多少钱？</p></div>
+</section>
+<div class="end"><a id="prev"></a><a id="next"></a></div>
+<div class="library"><b>第一期资料</b><button data-file="四章知识卡.pdf">知识卡 PDF</button><button data-file="财务造假分析工具-HTML报告版.zip">Skill ZIP</button><a href="https://github.com/d202480025-code/financial-report-check" target="_blank" rel="noopener">GitHub 源码 ↗</a><a href="https://github.com/d202480025-code/financial-report-check/archive/refs/heads/main.zip">全套资料 ↓</a></div><footer>先胜后战　·　仅供学习，单项异常不能认定造假，不构成投资建议。<span>本页与附件可离线使用，查看原报和外部来源需联网。</span></footer>
+</main><div class="control"><div class="wrap"><button id="back">← 上一步</button><span id="progress"></span><button id="go" class="primary">下一步 →</button></div></div>
+<div id="toast" role="status" hidden></div>
+<dialog id="viewer" aria-label="牧原股份完整示例报告"><div class="between first"><b>牧原股份 · 完整示例</b><button id="closeReport">关闭 ×</button></div><iframe title="牧原股份财报疑点核查示例" id="frame" sandbox="allow-modals allow-scripts allow-popups allow-popups-to-escape-sandbox allow-downloads" allow="clipboard-write"></iframe></dialog><script>@@js</script>
+</html>

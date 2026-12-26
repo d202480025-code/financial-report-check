@@ -1,0 +1,310 @@
+{
+  "old": [
+    "https://static.cninfo.com.cn/finalpage/2021-04-09/1209664781.PDF",
+    "https://static.cninfo.com.cn/finalpage/2017-03-21/1203181621.PDF",
+    "https://static.cninfo.com.cn/finalpage/2018-04-20/1204669480.PDF",
+    "https://static.cninfo.com.cn/finalpage/2018-04-26/1204793690.PDF",
+    "https://www.sec.gov/Archives/edgar/data/1024401/000102440101500010/ene10-k.txt"
+  ],
+  "reg": [
+    "https://www.csrc.gov.cn/csrc/c100028/c7484273/content.shtml",
+    "https://www.csrc.gov.cn/csrc/c101928/c1042334/content.shtml",
+    "https://www.csrc.gov.cn/csrc/c101928/ca6322ba741234572b57c797400cd6652/content.shtml",
+    "https://www.csrc.gov.cn/csrc/c101928/c1042341/content.shtml",
+    "https://www.sec.gov/enforcement-litigation/litigation-releases/lr-17762"
+  ],
+  "reports": [
+    [
+      "牧原股份",
+      "002714",
+      "https://static.cninfo.com.cn/finalpage/2025-03-20/1222845025.PDF",
+      [
+        "129–131",
+        "133–135",
+        "137–138"
+      ]
+    ],
+    [
+      "牧原股份",
+      "002714",
+      "https://static.cninfo.com.cn/finalpage/2026-03-28/1225042507.PDF",
+      [
+        "110–112",
+        "114–116",
+        "118–119"
+      ]
+    ],
+    [
+      "巨星农牧",
+      "603477",
+      "https://static.cninfo.com.cn/finalpage/2025-03-22/1222867672.PDF",
+      [
+        "83–86",
+        "88–90",
+        "91–93"
+      ]
+    ],
+    [
+      "巨星农牧",
+      "603477",
+      "https://static.cninfo.com.cn/finalpage/2026-04-23/1225148574.PDF",
+      [
+        "79–81",
+        "84–85",
+        "87–88"
+      ]
+    ],
+    [
+      "温氏股份",
+      "300498",
+      "https://static.cninfo.com.cn/finalpage/2025-04-24/1223241291.PDF",
+      [
+        "173–175",
+        "179–180",
+        "183–184"
+      ]
+    ],
+    [
+      "温氏股份",
+      "300498",
+      "https://static.cninfo.com.cn/finalpage/2026-04-22/1225137588.PDF",
+      [
+        "151–153",
+        "157–159",
+        "162–163"
+      ]
+    ],
+    [
+      "天康生物",
+      "002100",
+      "https://static.cninfo.com.cn/finalpage/2025-04-29/1223364379.PDF",
+      [
+        "79–81",
+        "83–85",
+        "87–88"
+      ]
+    ],
+    [
+      "天康生物",
+      "002100",
+      "https://static.cninfo.com.cn/finalpage/2026-04-29/1225242070.PDF",
+      [
+        "80–82",
+        "84–86",
+        "87–88"
+      ]
+    ],
+    [
+      "神农集团",
+      "605296",
+      "https://static.cninfo.com.cn/finalpage/2025-04-29/1223366038.PDF",
+      [
+        "141–143",
+        "145–147",
+        "148–150"
+      ]
+    ],
+    [
+      "神农集团",
+      "605296",
+      "https://static.cninfo.com.cn/finalpage/2026-04-25/1225184694.PDF",
+      [
+        "111–113",
+        "115–117",
+        "118–119"
+      ]
+    ],
+    [
+      "唐人神",
+      "002567",
+      "https://static.cninfo.com.cn/finalpage/2025-04-29/1223377105.PDF",
+      [
+        "143–145",
+        "148–149",
+        "151–152"
+      ]
+    ],
+    [
+      "唐人神",
+      "002567",
+      "https://static.cninfo.com.cn/finalpage/2026-04-29/1225236074.PDF",
+      [
+        "119–122",
+        "124–126",
+        "127–129"
+      ]
+    ],
+    [
+      "新希望",
+      "000876",
+      "https://static.cninfo.com.cn/finalpage/2025-04-26/1223314071.PDF",
+      [
+        "202–204",
+        "206–208",
+        "209–210"
+      ]
+    ],
+    [
+      "新希望",
+      "000876",
+      "https://static.cninfo.com.cn/finalpage/2026-04-29/1225251161.PDF",
+      [
+        "122–124",
+        "126–128",
+        "130–131"
+      ]
+    ]
+  ],
+  "nums": [
+    [
+      [
+        13957150196238,
+        14691070368548,
+        10936763747099,
+        3754306621449,
+        8681261034477
+      ],
+      [
+        14883980370186,
+        15516371944238,
+        12510753252791,
+        3005618691447,
+        10234505851461
+      ]
+    ],
+    [
+      [
+        602031413233,
+        636279802870,
+        509770625462,
+        126509177408,
+        435396197993
+      ],
+      [
+        800551789739,
+        940609831274,
+        818821023395,
+        121788807879,
+        644613928219
+      ]
+    ]
+  ],
+  "peers": [
+    [
+      "巨星",
+      84,
+      88,
+      "80.00",
+      "12.18",
+      "15.22%"
+    ],
+    [
+      "温氏",
+      157,
+      162,
+      "1,038.24",
+      "118.07",
+      "11.37%"
+    ],
+    [
+      "天康",
+      84,
+      87,
+      "169.81",
+      "3.81",
+      "2.24%"
+    ],
+    [
+      "神农",
+      115,
+      119,
+      "53.52",
+      "8.10",
+      "15.13%"
+    ],
+    [
+      "唐人",
+      124,
+      128,
+      "242.15",
+      "9.15",
+      "3.78%"
+    ],
+    [
+      "新希",
+      126,
+      130,
+      "1,068.56",
+      "93.78",
+      "8.78%"
+    ]
+  ],
+  "sources": {
+    "1": "https://static.cninfo.com.cn/finalpage/2026-04-22/1225136604.PDF",
+    "125": "https://static.cninfo.com.cn/finalpage/2025-12-10/1224861260.PDF",
+    "136": "https://static.cninfo.com.cn/finalpage/2025-12-06/1224853292.PDF",
+    "141": "https://static.cninfo.com.cn/finalpage/2025-11-06/1224788383.PDF",
+    "145": "https://static.cninfo.com.cn/finalpage/2025-10-31/1224777271.PDF",
+    "147": "https://static.cninfo.com.cn/finalpage/2025-10-10/1224703355.PDF",
+    "149": "https://static.cninfo.com.cn/finalpage/2025-10-10/1224703353.PDF",
+    "15": "https://static.cninfo.com.cn/finalpage/2026-03-28/1225042524.PDF",
+    "154": "https://static.cninfo.com.cn/finalpage/2025-09-27/1224687100.PDF",
+    "158": "https://static.cninfo.com.cn/finalpage/2025-09-06/1224640987.PDF",
+    "16": "https://static.cninfo.com.cn/finalpage/2026-03-28/1225042523.PDF",
+    "169": "https://static.cninfo.com.cn/finalpage/2025-08-23/1224562194.PDF",
+    "174": "https://static.cninfo.com.cn/finalpage/2025-08-23/1224562189.PDF",
+    "177": "https://static.cninfo.com.cn/finalpage/2025-08-23/1224562186.PDF",
+    "18": "https://static.cninfo.com.cn/finalpage/2026-03-28/1225042521.PDF",
+    "184": "https://static.cninfo.com.cn/finalpage/2025-08-21/1224525611.PDF",
+    "188": "https://static.cninfo.com.cn/finalpage/2025-08-06/1224400568.PDF",
+    "196": "https://static.cninfo.com.cn/finalpage/2025-07-08/1224091404.PDF",
+    "20": "https://static.cninfo.com.cn/finalpage/2026-03-28/1225042519.PDF",
+    "203": "https://static.cninfo.com.cn/finalpage/2025-06-20/1223934704.PDF",
+    "207": "https://static.cninfo.com.cn/finalpage/2025-06-06/1223788945.PDF",
+    "21": "https://static.cninfo.com.cn/finalpage/2026-03-28/1225042518.PDF",
+    "211": "https://static.cninfo.com.cn/finalpage/2025-05-24/1223646961.PDF",
+    "219": "https://static.cninfo.com.cn/finalpage/2025-05-08/1223489194.PDF",
+    "230": "https://static.cninfo.com.cn/finalpage/2025-04-25/1223272850.PDF",
+    "235": "https://static.cninfo.com.cn/finalpage/2025-04-25/1223272843.PDF",
+    "24": "https://static.cninfo.com.cn/finalpage/2026-03-28/1225042515.PDF",
+    "263": "https://static.cninfo.com.cn/finalpage/2025-04-08/1223020387.PDF",
+    "27": "https://static.cninfo.com.cn/finalpage/2026-03-28/1225042512.PDF",
+    "28": "https://static.cninfo.com.cn/finalpage/2026-03-28/1225042511.PDF",
+    "30": "https://static.cninfo.com.cn/finalpage/2026-03-28/1225042509.PDF",
+    "300": "https://static.cninfo.com.cn/finalpage/2025-03-20/1222845025.PDF",
+    "304": "https://static.cninfo.com.cn/finalpage/2025-03-08/1222744668.PDF",
+    "31": "https://static.cninfo.com.cn/finalpage/2026-03-28/1225042507.PDF",
+    "313": "https://static.cninfo.com.cn/finalpage/2025-01-07/1222245533.PDF",
+    "316": "https://static.cninfo.com.cn/finalpage/2024-10-30/1221558041.PDF",
+    "317": "https://static.cninfo.com.cn/finalpage/2024-08-03/1220788951.PDF",
+    "318": "https://static.cninfo.com.cn/finalpage/2024-04-27/1219861327.PDF",
+    "319": "https://static.cninfo.com.cn/finalpage/2024-04-27/1219861302.PDF",
+    "320": "https://static.cninfo.com.cn/finalpage/2023-10-28/1218181864.PDF",
+    "321": "https://static.cninfo.com.cn/finalpage/2023-08-18/1217563343.PDF",
+    "322": "https://static.cninfo.com.cn/finalpage/2023-04-28/1216647248.PDF",
+    "323": "https://static.cninfo.com.cn/finalpage/2023-04-28/1216647193.PDF",
+    "324": "https://static.cninfo.com.cn/finalpage/2022-10-25/1214880958.PDF",
+    "325": "https://static.cninfo.com.cn/finalpage/2022-08-31/1214469634.PDF",
+    "326": "https://static.cninfo.com.cn/finalpage/2022-04-30/1213254727.PDF",
+    "327": "https://static.cninfo.com.cn/finalpage/2022-04-30/1213254686.PDF",
+    "38": "https://static.cninfo.com.cn/finalpage/2026-03-11/1225004030.PDF",
+    "39": "https://static.cninfo.com.cn/finalpage/2026-03-06/1224998404.PDF",
+    "40": "https://static.cninfo.com.cn/finalpage/2026-03-06/1224998403.PDF",
+    "54": "https://static.cninfo.com.cn/finalpage/2026-02-06/1224969408.PDF",
+    "57": "https://static.cninfo.com.cn/finalpage/2026-02-05/1224967361.PDF",
+    "6": "https://static.cninfo.com.cn/finalpage/2026-04-09/1225085025.PDF",
+    "62": "https://static.cninfo.com.cn/finalpage/2026-01-16/1224936121.PDF",
+    "65": "https://static.cninfo.com.cn/finalpage/2026-01-06/1224918783.PDF"
+  },
+  "questions": [],
+  "refs": [
+    "https://www.csrc.gov.cn/csrc/c101928/c1416762/content.shtml",
+    "https://www.csrc.gov.cn/csrc/c101928/c1042341/content.shtml",
+    "https://www.csrc.gov.cn/csrc/c100028/c7484273/content.shtml",
+    "https://www.csrc.gov.cn/csrc/c101928/c1042334/content.shtml",
+    "https://www.sec.gov/Archives/edgar/data/723527/000093176303001862/dex991.htm",
+    "https://static.cninfo.com.cn/finalpage/2026-04-30/1225268343.PDF",
+    "https://www.csrc.gov.cn/csrc/c101928/c1416721/content.shtml",
+    "https://www.sec.gov/Archives/edgar/data/1024401/000102440101500010/ene10-k.txt"
+  ]
+}
