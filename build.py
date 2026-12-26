@@ -21,8 +21,8 @@ def package():
             z.writestr(name,data)
 package()
 values=json.loads(read('data.json'))
-css='\n'.join(read(n+'.css') for n in ('base','style','quick','four','game'))
-js='\n'.join(read(n+'.js') for n in ('base','motion','walk','quick','game','control'))
+css='\n'.join(read(n+'.css') for n in ('base','style','quick','four','game','shop'))
+js='\n'.join(read(n+'.js') for n in ('base','motion','walk','quick','game','shop','control'))
 out=read('template.html').replace('@@game',read('game.html')).replace('@@css',css).replace('@@js',js)
 for key in ('old','refs'):
     out=out.replace('@@'+key,json.dumps(values[key],ensure_ascii=False))

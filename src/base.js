@@ -33,26 +33,7 @@ for(let i=0;i<=4;i++){
 }
 let timer;
 function msg(str){$('toast').textContent=str;$('toast').hidden=false;clearTimeout(timer);timer=setTimeout(()=>$('toast').hidden=true,2600)}
-function calculate(){
- const r=Number($('paid').value),due=30-r,cash=80+r,flow=r-20;
- $('paid').style.background=`linear-gradient(to right,#347b72 ${100*r/30}%,#d9b390 ${100*r/30}%)`;
- $('got').textContent=r;$('owed').textContent=due;
- $('statements').innerHTML=[
- ['赚了多少？ · 利润表','利润',20,[['销售收入','30'],['减去面粉成本','10']]],
- ['钱去了哪？ · 现金流量表','经营净现金流',flow,[['销售收款 − 进货付款',r+' − 20'],['筹资净额 / 投资净额','200 / −100'],['期末现金',cash]]],
- ['拥有什么？ · 资产负债表','总资产',cash+due+110,[['现金 + 应收',cash+' + '+due],['面粉 + 设备','10 + 100'],['负债 + 权益','100 + 120']]]
- ].map(([h,t,v,rows])=>`<div class="statement"><div class="kicker">${h}</div><b class="metric">${v}<small> 元 · ${t}</small></b>${rows.map(([k,n])=>`<p>${k}<b>${n}</b></p>`).join('')}</div>`).join('');
- $('lesson').textContent=`利润 20 − 应收增加 ${due} − 存货增加 10 = 经营净现金流 ${flow} 元。${due?'每多收 1 元，应收就少 1 元，利润不变。':'钱全收到了，剩下的 10 元面粉还在货架上。'}`;
-}
-$('paid').oninput=calculate;$('reset').onclick=()=>{$('paid').value=20;calculate()};calculate();
 function vote(box,options,onPick){
  $(box).innerHTML=options.map(x=>`<button>${x}</button>`).join('');
  all('#'+box+' button').forEach((el,i)=>el.onclick=()=>{select(box,i);onPick(i)});
 }
-function openShop(i){
- part=-1;labMode=false;
- $('prediction').hidden=true;$('ledger').hidden=false;
- $('shopAnswer').innerHTML=`<b>${i===1?'判断正确。':'再看交货那一刻。'}利润仍是 20 元。</b> 欠款收回时，现金多 10 元，应收少 10 元，不能再记一次收入。`;
- $('ledger').scrollIntoView({block:'nearest'});
-}
-vote('shopVote',['增加','不变','减少'],openShop);

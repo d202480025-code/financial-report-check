@@ -5,7 +5,7 @@
 ## 第一步　用网页理解财报
 
 - [基础知识](https://d202480025-code.github.io/financial-report-check/#motive)　认识审计意见，先判断，再查[四份审计原页](downloads/audit-pages.pdf)。
-- [包子铺](https://d202480025-code.github.io/financial-report-check/#lab)　从一笔 30 元的订单读三张表，看看奖金门槛和八种情景。
+- [包子铺](https://d202480025-code.github.io/financial-report-check/#lab)　从开店、卖第一单到月底对账，用 14 步看懂三张表，再查扩店前的 600 元库存差异。网页默认进入这一栏。
 - [小游戏](https://d202480025-code.github.io/financial-report-check/#game)　先改变虚构年账里的三个数字，再核对签收、入账和盘点凭据，查回真实利润。游戏不接收或修改外部文件。
 
 下载 index.html 即可离线练习。前两栏支持键盘左右键，游戏用滑块和证据按钮。外部原报链接需联网。

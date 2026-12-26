@@ -4,7 +4,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; frame-src 'none'; base-uri 'none'; form-action 'none'">
-<title>先胜后战 01 · 财报快速筛查</title>
+<title>先胜后战 01 · 老陈包子铺</title>
 <style>*{box-sizing:border-box}
 :root{--bg:#f6f4ee;--paper:#fffefa;--ink:#202d36;--muted:#56646b;--line:#e3ded2;--orange:#a64712;--soft:#f8eee0;--teal:#276e69;--serif:"Songti SC",STSong,"Noto Serif CJK SC","Source Han Serif SC",SimSun,serif}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
@@ -490,7 +490,77 @@ body.playing .control{display:none}body.playing{padding-bottom:0}
 #sliders input{height:9px;margin:16px 0;border-radius:10px}
 #evidence button[aria-pressed=true]{opacity:1}
 @media(max-width:480px){.gamePanel .first strong{font-size:18px}#sliders output{font-size:19px}#editGame:before{font-size:14px;padding:9px 7px}}
-</style>
+
+#lab{padding-top:18px}
+#pathway{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-bottom:16px}
+#pathway button{background:transparent;border:none;border-radius:0;border-bottom:3px solid #d9d4c8;color:#615e55;line-height:1.5;padding:8px 2px 10px;font-size:17px;font-weight:600}
+#pathway button span{margin-right:12px;font:600 13px Georgia;color:#9c592c}
+#pathway button[aria-pressed=true]{border-color:#af4a1b;color:#a34117;background:#f5eada;border-radius:7px 7px 0 0}
+#pathway button:hover{color:#94390d;background:#f5eada}
+.bkFrame{display:grid;grid-template-columns:1.04fr 1fr;border:1px solid #d8cfbc;border-radius:18px;box-shadow:0 5px 17px #56432508;overflow:hidden;background:#fffef8}
+.bkScene{display:flex;flex-direction:column;background:#163f39;color:#fff9e6}
+.bkScene svg{display:block;width:100%;height:clamp(175px,29vh,305px);background:#e9d1ab;object-fit:cover}
+#bkIntro{padding:18px 27px 23px}
+#bkTime{font-size:15px;letter-spacing:.1em;color:#ffd89a;font-weight:600}
+#bkTitle{font:700 clamp(24px,2.3vw,31px)/1.34 var(--serif);margin:6px 0;color:#fff9e6}
+#bkStory{font-size:18px;line-height:1.65;color:#f2f1e8}
+.bkSlip{padding:22px 32px;align-self:center;min-width:0}
+.bkSlipHead,.bkLine,.bkEnds{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.bkSlipHead{border-bottom:2px solid #34443e;padding-bottom:12px;font-size:22px;line-height:1.35}
+.bkSlipHead small{white-space:nowrap;font-size:14px}
+.bkLine{padding:8px 0;color:#424c49;border-bottom:1px dashed #d9d1c2;font-size:18px}
+.bkLine b{color:#233832;text-align:right;font-size:20px;line-height:1.5}
+#bkSheet>.bkLine:last-of-type b{color:#23675b}
+.bkTake{color:#9b4015;font-size:21px;line-height:1.45;font-weight:700;margin:16px 0 6px}
+#bkSheet p,#bkPlay p{font-size:17px;color:#404e4b;line-height:1.65}
+#bkPlay p:not(:empty){margin-top:10px}
+.bkOptions{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.bkOptions button{flex:auto;padding:10px 9px;font-weight:600}
+.bkEnds{font-size:14px}#paidReset{font-size:14px;padding:6px 12px}
+#shop #paid{width:100%;margin:14px 0;accent-color:#217165;background:#e8d7b9;cursor:pointer}
+#bkNumbers{display:grid;grid-template-columns:repeat(4,1fr);margin:12px 0;padding:12px 0;background:#ebe7db;border-radius:12px}
+#bkNumbers>div{font-size:15px;line-height:1.4;padding:1px 8px 1px 24px;border-left:1px solid #d3cabc;color:#46524b}#bkNumbers>div:first-child{border:0}
+#bkNumbers strong{display:block;font-size:clamp(21px,2vw,29px);font-weight:700;color:#173f38}
+#bkFull,#moreYear{border-top:1px solid var(--line);padding:12px 0}
+#bkFull summary,#moreYear>summary{color:#2c6259;font-size:16px;cursor:pointer}
+#bkFull p{font-size:15px}
+#bkTables{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:14px 0}
+#bkTables>div{background:#fffef9;padding:18px;border-top:3px solid #30685b}
+#bkTables .bkLine,#bkTables .bkLine b{font-size:16px;padding:3px 0}
+#lab~.end{margin-top:10px}
+body:has(#lab:not([hidden])) #go{background:#a64114;border-color:#a64114;font-weight:600}
+#shop button,#shop input{touch-action:manipulation}
+@media(prefers-reduced-motion:no-preference){.vapour{animation:steam 2.8s ease-out infinite}@keyframes steam{0%{opacity:0;transform:translateY(5px)}35%{opacity:.9}100%{opacity:0;transform:translateY(-10px)}}}
+@media(min-width:761px) and (max-height:820px){
+#lab{padding-top:9px}#pathway{margin-bottom:10px}#pathway button{padding:6px 0}
+.bkSlip{padding:14px 24px}.bkLine{padding:5px 0}.bkSlipHead{font-size:20px;padding-bottom:8px}.bkTake{margin-top:10px}
+#bkIntro{padding:13px 20px 16px}#bkStory,#bkSheet p,#bkPlay p{font-size:16px}#bkTitle{font-size:25px}
+#bkNumbers{padding:8px 0;margin:10px 0}#bkNumbers strong{font-size:24px}
+.bkScene svg{height:clamp(145px,27vh,220px)}
+}
+@media(max-width:920px){#bkTitle{font-size:23px}.bkSlip{padding:18px}.bkLine,.bkLine b,#bkStory{font-size:16px}.bkTake,.bkSlipHead{font-size:18px}#bkNumbers>div{padding-left:12px}#bkIntro{padding:14px 18px}}
+@media(max-width:760px){
+#lab{padding-top:10px}.bkFrame,#bkTables{grid-template-columns:1fr}#pathway{gap:2px;margin-bottom:10px}#pathway button{font-size:14px;padding:4px 0 6px}#pathway button span{display:block;margin:0;font-size:12px}
+.bkScene svg{height:clamp(128px,34vw,215px)}#bkIntro{padding:12px 16px 15px}#bkTime{font-size:12px}#bkTitle{font-size:22px}#bkStory,#bkSheet p,#bkPlay p{font-size:15px}
+.bkSlip{padding:16px}.bkSlipHead{padding-bottom:8px}.bkLine{padding:5px 0}.bkTake{margin-top:10px;font-size:18px}
+#bkNumbers{grid-template-columns:repeat(2,1fr);gap:9px 0}#bkNumbers>div{font-size:13px}#bkNumbers>div:nth-child(3){border:0}
+#bkNumbers strong{font-size:20px}#progress{font-size:13px}.bkOptions button{font-size:14px}
+}
+@media(max-width:370px){#pathway button{font-size:12px}.bkLine,.bkLine b{font-size:14px}.bkSlipHead small{font-size:12px}#go,#back{font-size:13px;min-width:0;padding:9px 6px}}
+#shop .bkSlipHead strong{font-size:clamp(19px,2vw,26px);line-height:1.45}
+body:has(#lab:not([hidden])) .end{display:none}
+#shop #paid{background:linear-gradient(to right,#317367 var(--payPct,66.67%),#e8d7b9 var(--payPct,66.67%))}
+#bkFull summary{padding:3px 0;margin:0}
+#bkNumbers strong{font-family:Arial,"Microsoft YaHei",sans-serif}
+#bkNumbers .bkChange strong{color:#9b4119}
+@media(max-width:760px){
+#shop .bkSlipHead strong{font-size:18px}#bkFull summary{font-size:15px}#shop .bkTake{font-size:17px}#shop #bkIntro{padding:10px 15px 12px}#shop #bkTitle{font-size:21px;line-height:1.32}#shop .bkSlip{padding:13px 15px}#shop #paid{margin:12px 0}
+}
+@media(min-width:761px) and (max-height:730px){
+.bkLine{padding:3px 0}#shop .bkSlipHead strong{font-size:20px}#bkNumbers{margin:7px 0}#bkIntro{padding:11px 17px}#shop .bkSlip{padding:12px 22px}
+}
+
+.bkScene{overflow:hidden}.bkScene svg{overflow:visible}.bkSlip{position:relative;background:#fffef8}#bkFull[hidden]{display:none!important}</style>
 <header><div class="wrap top">
 <a class="brand" href="#motive"><svg width="34" height="34" viewBox="0 0 36 36" aria-hidden="true"><rect x="1" y="1" width="34" height="34" rx="9" fill="#a84b17"/><path d="M9 10h18M9 17h10M9 24h6M19 23l3 3 6-8" stroke="#fffaf1" stroke-width="2.3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span>先胜后战<small>第 01 期 · 财报快速筛查</small></span></a>
 <nav aria-label="三栏导航"><a href="#motive"><i>01</i>基础知识</a><a href="#lab"><i>02</i>包子铺</a><a href="#game"><i>03</i>小游戏</a></nav><button id="restart" title="清空本章选择与展开状态">↺ 本章复位</button></div></header>
@@ -517,22 +587,63 @@ body.playing .control{display:none}body.playing{padding-bottom:0}
 
 <div id="reading"><h2>拿一笔生意，读两遍账</h2><div class="reads"><article><span>01　正常生意怎么记</span><h3>《手把手教你读财报》</h3>唐朝　·　先把交货、欠款和收钱放回三张表，看看同一笔销售在每张表里长什么样。</article><article><span>02　如果数字失真</span><h3>《财务诡计》</h3>谢里特等　·　倒过来查。如果先收钱、后交货，账上的收入是哪一天确认的？</article></div>
 </div></section><section id="lab" hidden>
-<div class="kicker">02　/　包子铺　·　单笔练习，单位为元</div><h1>30 元的包子，赚了 20 元，钱呢？</h1>
-<div id="mini"><p>老板投入 100，借款 100，买设备 100，买面粉 20。用掉 10 元面粉，卖出并交付 30 元包子，实收 20 元，顾客欠 10 元。</p><div class="paper" id="prediction"><h2>顾客现在付清欠款，利润会怎样？</h2><p>包子已经交付。只改变收款时间，其他条件不变。</p><div class="actions" id="shopVote"></div></div>
-<div class="paper" id="ledger" hidden>
-<div class="verdict" id="shopAnswer"></div>
-<div class="between first"><h2>拖动滑块，改变实收金额</h2><button id="reset">恢复收款 20 元</button></div>
-<div class="between pay"><label for="paid">实收 <b id="got"></b> 元</label><span>赊账 <b id="owed"></b> 元</span></div>
-<input type="range" aria-label="实收金额（元）" min="0" max="30" value="20" id="paid">
-<div class="between scale"><span>0 元 · 全部赊账</span><span>30 元 · 全部收回</span></div>
-<div id="statements" aria-live="polite"></div>
-<div class="callout" id="lesson"></div>
-</div>
-
-<p class="note">简化练习，单位为元，期初为零，不计人工、税费、利息和折旧。买面粉付了 20 元，只有用掉的 10 元计入成本。</p>
-</div>
-
-<div id="annual" class="auditBox"><div class="kicker">换成年账　/　以下是独立示例，单位为万元</div><h2>一年赚了 100 万，为什么想报成 300 万？</h2>
+<div id="shop">
+ <div id="pathway" aria-label="跳到经营环节"></div>
+ <div class="bkFrame">
+ <div class="bkScene">
+ <svg viewBox="0 0 510 276" role="img" aria-label="一间临街的老陈包子铺，随着开店进度摆上蒸笼、面粉和热包子">
+ <defs>
+ <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#d6e7dc"/><stop offset="1" stop-color="#fdf0cf"/></linearGradient>
+ <linearGradient id="wall" x2="0.9" y2="0.7"><stop stop-color="#ffedc7"/><stop offset="1" stop-color="#ecc38c"/></linearGradient>
+ <pattern id="tile" width="26" height="14" patternUnits="userSpaceOnUse"><rect width="26" height="14" fill="#37796e"/><path d="M0 0H26V14H0Z" fill="none" stroke="#80a595" opacity=".66"/></pattern>
+ <pattern id="blind" width="10" height="11" patternUnits="userSpaceOnUse"><rect width="10" height="11" fill="#a9b7a4"/><path d="M0 10H10" stroke="#6f8c7f" stroke-width="2"/></pattern>
+ <pattern id="awning" width="54" height="50" patternUnits="userSpaceOnUse"><path fill="#fff0ce" d="M0 0h54v50H0z"/><path fill="#c95238" d="M0 0h27v50H0z"/></pattern>
+ <g id="bun"><path d="M-14 2Q-14-6-4-10Q0-14 4-10Q14-6 14 2Q15 9 0 9Q-15 9-14 2" fill="#fffae9" stroke="#b57a3e" stroke-width="1.3"/><path d="M-6-4L-2-10M0-4V-10M6-4L2-10" stroke="#d5ad72" fill="none" stroke-width="1.5"/></g>
+ <g id="tray"><rect x="-46" y="0" width="92" height="14" rx="4" fill="#e7a450" stroke="#8e4a28" stroke-width="2"/><path d="M-44 5H44M-44 11H44" stroke="#ffcf80" stroke-width="1.5"/><path d="M-35 1V13M-28 1V13M32 1V13" stroke="#b66a37" stroke-width="2"/></g>
+ <g id="awningEnd"><path d="M0 0h27v5a13.5 10 0 0 1-27 0" fill="#a93f2a"/><path d="M27 0h27v5a13.5 10 0 0 1-27 0" fill="#f2d6a6"/></g>
+ <g id="sprig" fill="#548567"><ellipse rx="9" ry="24" transform="rotate(-40 -7 6)"/><ellipse rx="9" ry="25" transform="rotate(40 8 6)" fill="#30635b"/><ellipse cy="-15" rx="7" ry="20" fill="#669269"/></g>
+ </defs>
+ <path fill="url(#sky)" d="M-500 0h1510v276H-500z"/>
+ <circle cx="450" cy="46" r="29" fill="#f7ce80"/>
+ <path d="M0 86h32V66h45v151H0M510 114h-32V91h-37v144h69" fill="#aac7b9"/>
+ <path d="M-500 207h1510v69H-500" fill="#e6cfac"/><path d="M-500 245H1010M95 245l-28 31M412 245l28 31M-500 266h1510" stroke="#c8aa85" fill="none"/>
+ <path d="M70 248H447L485 257H115Z" fill="#ad8667" opacity=".46"/>
+ <rect x="64" y="74" width="382" height="173" rx="3" fill="url(#wall)" stroke="#835739" stroke-width="2"/>
+ <rect x="76" y="101" width="358" height="139" rx="3" fill="#234d48"/>
+ <path d="M82 143H428M82 163H428" stroke="#39625c" stroke-width="4"/>
+ <path d="M66 75V28L248 9L444 28V75" fill="#237063" stroke="#254941" stroke-width="3"/>
+ <rect x="144" y="17" width="222" height="57" rx="6" fill="#234c47" stroke="#825838" stroke-width="4"/>
+ <rect x="149" y="21" width="212" height="48" rx="4" fill="none" stroke="#d9b477" stroke-width="1.3"/>
+ <use href="#bun" transform="translate(174 47) scale(.97)"/>
+ <text x="273" y="54" fill="#fff2d3" text-anchor="middle" font-size="26" letter-spacing="4" font-weight="800" font-family="STSong,SimSun,serif">老陈包子铺</text>
+ <path d="M62 76H448L471 100H39Z" fill="url(#awning)" stroke="#8b5135" stroke-width="1.5"/>
+ <g transform="translate(39 100)"><use href="#awningEnd"/><use href="#awningEnd" x="54"/><use href="#awningEnd" x="108"/><use href="#awningEnd" x="162"/><use href="#awningEnd" x="216"/><use href="#awningEnd" x="270"/><use href="#awningEnd" x="324"/><use href="#awningEnd" x="378"/></g>
+ <g id="bkClosed"><rect x="80" y="115" width="350" height="125" fill="url(#blind)"/><path d="M235 223h40" stroke="#4c675d" stroke-width="5" stroke-linecap="round"/></g>
+ <g id="bkOpen">
+ <rect x="80" y="202" width="350" height="41" fill="url(#tile)"/>
+ <rect x="73" y="192" width="364" height="12" fill="#c57a43" stroke="#683b29" stroke-width="2" rx="3"/>
+ <path d="M76 195H434" stroke="#ffc675" stroke-width="3"/>
+ <g transform="translate(254 156)">
+ <path d="M-35 35Q-34 12 0 9Q33 12 36 35" fill="#fff6dd"/><path d="M-18 14L-15 36H16L18 14" fill="#cb6242"/>
+ <circle r="22" fill="#f7c698"/><path d="M-21-3Q-26-27-5-26Q24-28 21-4Q6-15-6-12L-10-8" fill="#453e33"/>
+ <g fill="#43382f"><circle cx="-8" cy="-1" r="2"/><circle cx="8" cy="-1" r="2"/></g><path d="M-5 7Q0 12 6 7" stroke="#9b4a36" fill="none" stroke-width="2"/>
+ <path d="M-20-16Q-35-17-25-28Q-22-31-16-30Q-6-43 3-34Q17-39 21-30Q35-24 20-16L19-11H-19Z" fill="#fff8e5"/>
+ </g>
+ <use href="#tray" x="150" y="177"/><use href="#tray" x="150" y="163"/><use href="#tray" x="150" y="149"/>
+ <g id="bkBuns"><use href="#bun" x="121" y="140"/><use href="#bun" x="150" y="140"/><use href="#bun" x="179" y="140"/>
+ <path class="vapour" d="M119 125q7-5 0-11M147 124q-7-6 0-13M177 126q6-5 1-10" stroke="#fff9ee" stroke-linecap="round" stroke-width="3" fill="none"/></g>
+ <g id="bkBag"><path d="M334 190Q328 169 345 150L340 139L365 139L361 150Q379 169 373 190Z" fill="#fae8c3" stroke="#b67949" stroke-width="2"/><path d="M342 150h22" stroke="#cc6443" stroke-width="4"/><text x="353" y="180" font-size="18" font-weight="700" fill="#9f422e" text-anchor="middle">面</text></g>
+ </g>
+ <g transform="translate(51 200)"><use href="#sprig" transform="scale(1.3)"/><path d="M-19 8H19L14 46H-14" fill="#bc613c"/><rect x="-22" y="4" width="44" height="9" fill="#db8550" rx="2"/></g>
+ <g transform="translate(423 174) rotate(3)"><path d="M0 5L-5 75M55 0L60 75" stroke="#844423" stroke-width="6"/><rect width="55" height="65" rx="3" fill="#244840" stroke="#c68851" stroke-width="5"/><text id="bkSign" x="27" y="29" fill="#fff5cb" text-anchor="middle" font-size="16" font-weight="700">筹备</text><use href="#bun" x="27" y="47"/></g>
+ </svg>
+ <div id="bkIntro"><div id="bkTime"></div><h1 id="bkTitle"></h1><p id="bkStory"></p></div>
+ </div>
+ <div class="bkSlip"><div id="bkSheet"></div><div id="bkPlay"></div></div>
+ </div>
+ <div id="bkNumbers" aria-live="polite"></div>
+ <details id="bkFull"><summary>查看三张表 · 橙色数字表示本步有变动</summary><div id="bkTables"></div><p>从零开店，金额均为元。假设材料无损耗，设备无残值、按月平均计提折旧，月末统一入账。示例省略税费、利息和其他开支，开店布置只计可使用多期的设备。三张表均从开店累计到当前一步。</p></details>
+</div><details id="moreYear" hidden><summary>扩展练习 · 换成年账，查八种异常和真实案例</summary><div id="annual" class="auditBox"><div class="kicker">换成年账　/　以下是独立示例，单位为万元</div><h2>一年赚了 100 万，为什么想报成 300 万？</h2>
 <p>全年卖出 1,200，实际收回 1,000，剩下 200 还没收回。另收到明年早餐预付款 60，所以一共收了 1,060。扣掉当期成本和费用合计 1,100，利润是 100。</p>
 <p>投资人和店长约定，年末发奖金前利润达到 300 万元，店长就能拿 30 万元奖金。不足 300 万就拿不到。</p></div>
 <div class="paper" id="targetBox">
@@ -559,11 +670,11 @@ body.playing .control{display:none}body.playing{padding-bottom:0}
 <div class="between first"><select id="op" aria-label="选择推演项目"></select><button id="oneReset">复位本项</button></div>
 <div id="board"></div>
 </div>
-</section>
+</details></section>
 <section id="game" hidden>
 <div id="gameTop" class="kicker">03　/　包子铺小游戏　·　虚构年账，单位为万元</div>
 <h1>多出来的 200 万，藏在哪儿？</h1>
-<p class="intro">今年实际赚了 100 万，奖金线却在 300 万。先动一动账面数字，再换你查账，把多报的利润一笔笔找回来。</p>
+<p class="intro">换一份独立年账。实际赚 100 万，报到 300 万，店长才有 30 万奖金。先动一动账面数字，再换你查账，把多报的利润一笔笔找回来。</p>
 <div class="playfield">
 <div class="gamePanel">
 <div id="editGame">
@@ -584,7 +695,7 @@ body.playing .control{display:none}body.playing{padding-bottom:0}
 <div class="ledgerHead"><span>核对项目</span><span>真实</span><span>报表</span></div><div id="liveRows"></div>
 <div class="cashInfo">账面现金 <b id="trueCash"></b>，实际可用仍是 <b>260 万</b>。</div></div>
 </div>
-<p class="note">沿用第二栏的简化年账，忽略税费及奖金入账。游戏中的每一笔都设有可核对的记录。现实中资料不全时，应保留疑问。</p>
+<p class="note">这是一份独立的模拟年账，与上一栏的首月账分开计算，忽略税费及奖金入账。游戏中的每一笔都设有可核对的记录。现实中资料不全时，应保留疑问。</p>
 </section>
 <div class="end"><a id="prev"></a><a id="next"></a></div>
 <footer>先胜后战　·　教学模拟，单项异常不能认定造假。<a href="https://github.com/d202480025-code/financial-report-check" target="_blank" rel="noopener">GitHub 项目资料 ↗</a></footer>
@@ -625,29 +736,10 @@ for(let i=0;i<=4;i++){
 }
 let timer;
 function msg(str){$('toast').textContent=str;$('toast').hidden=false;clearTimeout(timer);timer=setTimeout(()=>$('toast').hidden=true,2600)}
-function calculate(){
- const r=Number($('paid').value),due=30-r,cash=80+r,flow=r-20;
- $('paid').style.background=`linear-gradient(to right,#347b72 ${100*r/30}%,#d9b390 ${100*r/30}%)`;
- $('got').textContent=r;$('owed').textContent=due;
- $('statements').innerHTML=[
- ['赚了多少？ · 利润表','利润',20,[['销售收入','30'],['减去面粉成本','10']]],
- ['钱去了哪？ · 现金流量表','经营净现金流',flow,[['销售收款 − 进货付款',r+' − 20'],['筹资净额 / 投资净额','200 / −100'],['期末现金',cash]]],
- ['拥有什么？ · 资产负债表','总资产',cash+due+110,[['现金 + 应收',cash+' + '+due],['面粉 + 设备','10 + 100'],['负债 + 权益','100 + 120']]]
- ].map(([h,t,v,rows])=>`<div class="statement"><div class="kicker">${h}</div><b class="metric">${v}<small> 元 · ${t}</small></b>${rows.map(([k,n])=>`<p>${k}<b>${n}</b></p>`).join('')}</div>`).join('');
- $('lesson').textContent=`利润 20 − 应收增加 ${due} − 存货增加 10 = 经营净现金流 ${flow} 元。${due?'每多收 1 元，应收就少 1 元，利润不变。':'钱全收到了，剩下的 10 元面粉还在货架上。'}`;
-}
-$('paid').oninput=calculate;$('reset').onclick=()=>{$('paid').value=20;calculate()};calculate();
 function vote(box,options,onPick){
  $(box).innerHTML=options.map(x=>`<button>${x}</button>`).join('');
  all('#'+box+' button').forEach((el,i)=>el.onclick=()=>{select(box,i);onPick(i)});
 }
-function openShop(i){
- part=-1;labMode=false;
- $('prediction').hidden=true;$('ledger').hidden=false;
- $('shopAnswer').innerHTML=`<b>${i===1?'判断正确。':'再看交货那一刻。'}利润仍是 20 元。</b> 欠款收回时，现金多 10 元，应收少 10 元，不能再记一次收入。`;
- $('ledger').scrollIntoView({block:'nearest'});
-}
-vote('shopVote',['增加','不变','减少'],openShop);
 
 const refs=["https://www.csrc.gov.cn/csrc/c101928/c1416762/content.shtml", "https://www.csrc.gov.cn/csrc/c101928/c1042341/content.shtml", "https://www.csrc.gov.cn/csrc/c100028/c7484273/content.shtml", "https://www.csrc.gov.cn/csrc/c101928/c1042334/content.shtml", "https://www.sec.gov/Archives/edgar/data/723527/000093176303001862/dex991.htm", "https://static.cninfo.com.cn/finalpage/2026-04-30/1225268343.PDF", "https://www.csrc.gov.cn/csrc/c101928/c1416721/content.shtml", "https://www.sec.gov/Archives/edgar/data/1024401/000102440101500010/ene10-k.txt"];
 const pressures=[
@@ -820,14 +912,105 @@ $('undoLock').onclick=()=>{checked=[];attempts=0;locked=false;pick=-1;renderGame
 $('againGame').onclick=playAgain;
 $('clearGame').onclick=playAgain;
 
-const jumpTitles=['一单包子，三张表怎么记？','小游戏 · 多出来的 200 万在哪儿？','回到选股的第一问'];
+const days=[
+ ['开店前','如果这家店归你管','先往前倒几天。门还没开，店里一分钱也没有。准备开店的第一笔钱，从哪儿来？','投入 10 万'],
+ ['筹备日 · 存入本金','投了 10 万，赚了多少？','从自己的卡里转 10 万到店里。店里多了钱，今天一个包子都没卖。','向银行借款'],
+ ['筹备日 · 贷款到账','店里有 15 万，全是我的？','银行又借给店里 5 万。要是现在关门，先得把银行的钱还了。','买设备'],
+ ['筹备日 · 布置厨房','花掉 3 万，就亏了 3 万？','买了整套蒸柜和和面机。钱付出去了，厨房里多了一套能用 50 个月的设备。','买面粉'],
+ ['第一天 · 清晨','买面粉花了 20 元','先只看这一单，暂不摊房租、人工和折旧。面粉刚搬回店，袋子还没拆。','卖第一单'],
+ ['第一天 · 收摊','现金没多，今天赚了吗？','面粉只用了一半。包子卖了 30 元，已经交货。顾客先付 20 元，剩下的明天给。','揭晓第一单'],
+ ['第一天 · 对账','赚的 20 元去哪儿了？','左手拿着剩下的面粉，右手拿着顾客的欠条。试试换个收款数，这单生意会多赚吗？','明天收款'],
+ ['第二天 · 结清','钱到账了，还赚一次吗？','这一单昨天已经交货，今天只是把欠条换成钱。剩下的面粉还在店里。','翻到月底'],
+ ['第一个月 · 汇总','一个月，店里多了多少钱？','把整个月的生意合起来，已经包含第一单。卖了 3 万元包子，还差 2,000 元没收回。','扣掉成本'],
+ ['第一个月 · 算利润','设备也在一天天用旧','本月共买了 12,000 元原料，月底还剩 2,000 元。设备按 50 个月平均分摊，本月计一次折旧。','对上三张表'],
+ ['第一个月 · 核对','差的 3,400 元在哪儿？','利润是 7,400 元，做生意只多出 4,000 元现金。顾客欠多少？仓库压了多少？哪笔费用没再付钱？','申请扩店'],
+ ['第二家店 · 申请贷款','差 600 元，能开分店吗？','假设银行要求首月利润至少 8,000 元，才考虑给第二家店贷款。谁最希望数字过线？','核对库存'],
+ ['第二家店 · 查库存','账上这 600 元，在哪儿？','账本写着原料还剩 2,600 元。你到仓库数了一遍，只有 2,000 元。先查哪一笔？','核对原始记录'],
+ ['第二家店 · 查证','多出来的利润，找到了','进货单、领料单和盘点表相互印证。少计了 600 元成本，账上就多出 600 元利润。','去玩小游戏']
+];
+const stops=[[0,'开店'],[4,'第一单'],[7,'收欠款'],[8,'月末对账'],[11,'扩店查账']];
+let day=0, paidNow=20, choice=null,proof=null;
+const yuan=n=>n.toLocaleString('zh-CN');
+function shopBooks(s,r,extra=0){
+ const month=s>=8;
+ const cap=s>=1?100000:0,loan=s>=2?50000:0,machine=s>=3?30000:0;
+ const purchases=month?12000:s>=4?20:0, consumed=month?10000-extra:s>=5?10:0;
+ const sales=month?30000:s>=5?30:0, received=month?28000:s>=7?30:s>=5?r:0;
+ const fees=month?12000:0,dep=month?machine/50:0;
+ const stock=purchases-consumed,owed=sales-received,profit=sales-consumed-fees-dep;
+ const flow=received-purchases-fees,cash=cap+loan-machine+flow,fixed=machine-dep;
+ const total=cash+fixed+owed+stock,equity=cap+profit;
+ if(total!==equity+loan||flow!==profit-owed-stock+dep)throw Error('三表未对平');
+ return {cap,loan,machine,purchases,consumed,sales,received,fees,dep,stock,owed,profit,flow,cash,fixed,total,equity};
+}
+function lines(rows){return rows.map(([a,b])=>`<div class="bkLine"><span>${a}</span><b>${typeof b==='number'?yuan(b):b}</b></div>`).join('')}
+function present(){
+ let x=shopBooks(day,paidNow),{profit,flow,cash,total,equity,owed,stock,fixed}=x;
+ let [time,title,story]=days[day];
+ const prevBk=shopBooks(Math.max(0,day-1),paidNow);
+ if(day===6)story=paidNow===20?'面粉剩了 10 元，顾客欠了 10 元。拖一拖实收金额，观察利润和现金。':'换个收款数，卖价和用掉的面粉都没变。现金和欠款加在一起，始终是 30 元。';
+ if(day===7&&paidNow===0){title='收齐 30 元，会再赚一次吗？';story='昨天全赊账，今天顾客把 30 元付清。收入在交货时就已确认。'}
+ if(day===7&&paidNow===30){title='昨天收齐了，今天还收吗？';story='昨天已经收齐 30 元，今天无需再收。没有新订单，利润也没增加。'}
+ const content=[
+ ['开张前的账本',[['收银箱','空'],['仓库','空'],['厨房','空']],'先把店和老板分开','从店的角度记账。老板给店里的钱，跟顾客买包子的钱，来源不一样。'],
+ ['老板的出资',[['店里收到现金','＋100,000'],['老板投入的本金',100000],['卖包子的收入',0]],'本金记入所有者权益','店里有 10 万元资产，没有债务，扣完债务以后都归老板。'],
+ ['借款到账',[['老板投入',100000],['银行借款','＋50,000'],['店里现金',150000]],'资产 ＝ 负债 ＋ 所有者权益','15 万里有 5 万要还。这笔钱叫负债，借款到账属于筹资活动。'],
+ ['厨房的家当',[['原来有现金',150000],['买设备付现','−30,000'],['还剩现金',120000]],'12 万现金 ＋ 3 万设备','设备叫固定资产。买设备的 3 万元记在投资活动里，设备的成本分月计入费用。'],
+ ['进货单',[['买之前的现金',120000],['买面粉付现','−20'],['还剩现金',119980]],'手里少了 20，架上多了 20','没用掉的面粉叫存货。等包子卖出去，再把用掉的面粉算进这单的成本。'],
+ ['收银小票',[['买面粉付现','−20'],['卖包子收现','＋20'],['现金变化','0']],'只算这一单，赚了多少？',''],
+ ['利润表 · 第一单',[['销售收入',30],['减去用掉的面粉','−10'],['这单毛利',20]],'实收 '+paidNow+' 元　欠款 '+owed+' 元',''],
+ ['收款记录',[['昨日已收',paidNow],['今天补收','＋'+(30-paidNow)],['今天新增的利润',0]],'欠条换现金，收入只记一次','这单总共收到 30 元，买面粉花了 20 元。手上净多 10 元现金，还有 10 元面粉。'],
+ ['现金流量表 · 经营活动',[['顾客实际付了','＋28,000'],['采购原料付了','−12,000'],['房租和工资付了','−12,000'],['经营现金净流入',4000]],'收银箱里有 124,000 元','15 万筹资到账，买设备花了 3 万，做生意又多了 4,000 元。'],
+ ['利润表 · 本月',[['交货收入',30000],['原料成本','−10,000'],['房租和工资','−12,000'],['设备折旧','−600'],['本月利润',7400]],'30,000 ÷ 50 ＝ 600 元 / 月','设备款开店时已付，本月记了 600 元费用，月底不用再付一次。'],
+ ['从利润算回经营现金流',[['本月利润',7400],['减去顾客欠款','−2,000'],['减去剩余原料','−2,000'],['加回当月折旧','＋600'],['经营现金净流入',4000]],'资产 157,400 元','现金 124,000 ＋ 应收 2,000 ＋ 原料 2,000 ＋ 设备净值 29,400。扣掉 5 万借款，归老板 107,400 元。'],
+ ['假设的贷款条件',[['银行要求的月利润',8000],['实际赚到',7400],['还差',600]],'想扩店，是一种压力','压力本身不能证明造假。看原始记录，确认账里这 600 元有没有依据。'],
+ ['盘点差异',[['本月购入',12000],['账面剩余',2600],['仓库实有',2000]],'哪份材料最能说明原料用了多少？',''],
+ ['核对结果',[['项目','报表数　→　核实数'],['剩余原料','2,600　→　2,000'],['原料成本','9,400　→　10,000'],['本月利润','8,000　→　7,400'],['经营现金流','4,000　→　4,000']],'利润差 600，银行余额没变','先排查漏单、异地存货和盘点时间差。本例核对后确认原料已用，没记进成本。是否故意，还需另查。']
+ ][day];
+ $('bkTime').textContent=time;$('bkTitle').textContent=title;$('bkStory').textContent=story;
+ $('bkSheet').innerHTML=`<div class="bkSlipHead"><strong>${content[0]}</strong><small>单位 · 元</small></div>${lines(content[1])}<div class="bkTake">${content[2]}</div>`+(content[3]?'<p>'+content[3]+'</p>':'');
+ for(const [id,on] of [['bkClosed',day<3],['bkOpen',day>=3],['bkBag',day>=4],['bkBuns',day>=5]])$(id).style.display=on?'':'none';
+ $('bkSign').textContent=day<3?'筹备':day<5?'备料':day<8?'营业':day<11?'对账':'核查';
+ const peek=(day===5&&choice===null)||day===8;
+ $('bkNumbers').innerHTML=[['店里现金',cash],['累计经营净现金流',flow],['累计利润',peek?'待揭晓':profit],['老板的权益',peek?'待揭晓':equity]].map(([a,b],j)=>`<div class="${typeof b==='number'&&b!==[prevBk.cash,prevBk.flow,prevBk.profit,prevBk.equity][j]?'bkChange':''}">${a}<strong>${typeof b==='number'?yuan(b):b}</strong></div>`).join('');
+ $('bkFull').hidden=peek;
+ $('bkTables').innerHTML=[['利润表',[['收入',x.sales],['减 · 原料成本',x.consumed],['减 · 房租工资',x.fees],['减 · 折旧',x.dep],['利润',profit]]],['现金流量表',[['经营收款',x.received],['经营付款',x.fees+x.purchases],['经营净额',flow],['投资净额',-x.machine],['筹资净额',x.loan+x.cap],['期末现金',cash]]],['资产负债表',[['现金',cash],['应收账款',owed],['存货',stock],['设备净值',fixed],['总资产',total],['负债',x.loan],['所有者权益',equity]]]].map(([a,b])=>'<div><h3>'+a+'</h3>'+lines(b)+'</div>').join('');
+ if(day===6)$('paid').style.setProperty('--payPct',paidNow*100/30+'%');
+ if(day===6)$('paidNote').textContent='顾客还欠 '+owed+' 元，经营现金净额 '+flow+' 元，毛利仍为 20 元。';
+}
+function openDay(n,scroll=true){
+ day=n;part=n-days.length;labMode=false;
+ if(n<6||n>=8)paidNow=20;
+ if(n<=5)choice=null;if(n<=12)proof=null;
+ $('bkFull').open=false;$('moreYear').hidden=day<11;$('moreYear').open=false;
+ all('#pathway button').forEach((b,i)=>b.setAttribute('aria-pressed',n>=stops[i][0]&&n<(stops[i+1]?.[0]??100)));
+ $('bkPlay').innerHTML='';
+ if(n===5||n===12){
+ const labels=n===5?['0 元','10 元','20 元']:['销售小票','领料单与盘点表','银行余额'];
+ $('bkPlay').innerHTML='<div class="bkOptions">'+labels.map(a=>'<button>'+a+'</button>').join('')+'</div><p id="bkFeedback" role="status"></p>';
+ all('.bkOptions button').forEach((b,i)=>b.onclick=()=>{
+ all('.bkOptions button').forEach((j,z)=>j.setAttribute('aria-pressed',z===i));
+ if(n===5){choice=i;$('bkFeedback').textContent=['0 元是现金的变化。面粉还有一半没用。','花了 20 元，只用掉 10 元，另外一半能接着用。','算对了！收入 30 元，减去用掉的 10 元，毛利 20 元。'][i];present()}
+ else{proof=i;$('bkFeedback').textContent=['小票可以核销售额。还要找能证明用料和结存的记录。','对。领料单合计 10,000 元，实际只剩 2,000 元。再查是否有漏单或异地库存。','付款能核实采购支出，无法单独证明面粉用了多少。'][i]}
+ })
+ }
+ if(n===6){
+ $('bkPlay').innerHTML='<input id="paid" aria-label="第一单当日实收金额" type="range" min="0" max="30" value="'+paidNow+'"><div class="bkEnds"><span>全赊账</span><button id="paidReset">恢复 20 元</button><span>全付清</span></div><p id="paidNote"></p>';
+ $('paid').oninput=e=>{paidNow=+e.target.value;present()};
+ $('paidReset').onclick=()=>{$('paid').value=paidNow=20;present()};
+ }
+ present();sync();if(scroll)window.scrollTo(0,0);
+}
+$('pathway').innerHTML=stops.map(([n,s],i)=>'<button><span>0'+(i+1)+'</span>'+s+'</button>').join('');
+all('#pathway button').forEach((b,i)=>b.onclick=()=>openDay(stops[i][0]));
+const jumpTitles=['从零开一家包子铺','小游戏 · 多出来的 200 万在哪儿？','回到选股的第一问'];
 function updateNext(i){$('next').textContent=jumpTitles[i]+' →';sync()}
-let part=-2,reading=false;
+let part=-days.length,reading=false;
 function phase(){
  switch(chapter()){
  case 0:return [reading?2:$('result').hidden?0:1,['揭晓意见','读两本书','去包子铺']];
  case 1:if(labMode)return [labState[which].step,['看变化','找痕迹','揭案例',which===7?'去玩一局':'下一项']];
- return [part+2,['看三张表','看年账','试 299 万','到 300 万','看三角','看压力','看协议','看原报','看更正','看处分','八项总览','看真账']];
+ if(part<0)return [day,days.map(r=>r[3])];return [part,['试 299 万','到 300 万','看三角','看压力','看协议','看原报','看更正','看处分','八项总览','看真账']];
  default:return [0,['回到开头']];
  }}
 function sync(){
@@ -839,14 +1022,20 @@ function sync(){
 function auditClear(){select('choices',-1);docs(false);$('result').hidden=true;$('result').textContent=''}
 function toPart(k){
  labMode=false;part=k;
- if(k<0){if(k===-2){$('prediction').hidden=false;$('ledger').hidden=true;select('shopVote',-1);view('mini',true)}else{openShop(1);$('shopAnswer').textContent='利润仍是 20 元。收回欠款，现金多 10 元、应收少 10 元。';view('ledger',true)}return}
- if(k<=2)setBonus([100,299,300][k]);
+ if(k<0){openDay(days.length-1);return}
+ $('moreYear').open=true; if(k<=2)setBonus([100,299,300][k]);
  $('types').open=k===4;$('overview').open=k===9;
  revealMB(Math.max(0,Math.min(3,k-5)));view(['annual','targetBox','targetBox','tri','types','mb','mb','mb','mb','overview'][k],true);
 }
 function walk(dir){
  const idx=chapter(),[k,list]=phase(),t=k+dir;
  if(idx===1&&labMode&&t<0){if(which===0)toPart(9);else{choose(which-1);lab(which,3);view('example',true)}return}
+ if(idx===1&&!labMode&&part<0){
+  if(t<0){location.hash='motive';return}
+  if(t>=days.length){location.hash='game';return}
+  openDay(t);return
+ }
+ if(idx===1&&!labMode&&part===0&&t<0){openDay(days.length-1);return}
  if(t<0){if(idx)location.hash=nav[idx-1].hash;return}
  if(t===list.length){
   if(idx===1&&!labMode){choose(0);return}
@@ -856,14 +1045,19 @@ function walk(dir){
  if(!idx){
   reading=t===2;if(reading)view('reading',true);else if(t){$('choices').lastElementChild.click();select('choices',-1);$('result').querySelector('b').textContent='四份都是标准无保留意见。';view('quiz',true)}
   else {auditClear();view("audit",true)}
- }else if(idx===1){if(!labMode)toPart(t-2);else{lab(which,t);view(['bench','board','counter','example'][t],t<2)}}
+ }else if(idx===1){if(!labMode)toPart(t);else{lab(which,t);view(['bench','board','counter','example'][t],t<2)}}
  sync()
 }
 $('go').onclick=()=>walk(1);$('back').onclick=()=>walk(-1);
 document.addEventListener('toggle',e=>{
  let id=e.target.id;
- if(e.target.open&&id==='types'){labMode=false;part=4}
- if(e.target.open&&id==='overview'){labMode=false;part=9}
+ if(id==='moreYear'&&chapter()===1){
+   if(e.target.open&&part<0&&!labMode){part=0;setBonus(100);view('annual',true)}
+   if(!e.target.open&&(part>=0||labMode)){labMode=false;part=day-days.length}
+ }
+
+ if($('moreYear').open&&e.target.open&&id==='types'){labMode=false;part=4}
+ if($('moreYear').open&&e.target.open&&id==='overview'){labMode=false;part=9}
  sync()
 },true);
 document.addEventListener('click',e=>{
@@ -880,10 +1074,10 @@ $('restart').onclick=()=>{
  const sec=document.querySelector('section:not([hidden])');sec.querySelectorAll('details').forEach(el=>el.open=false);
  switch(sec.id){
  case 'motive':reading=false;auditClear();break;
- case 'lab':labMode=false;part=-2;setBonus(100);motivation(0,0);revealMB(0);labState.forEach(s=>{s.step=0;s.answer=-1});lab(0,0);$('prediction').hidden=false;$('ledger').hidden=true;select('shopVote',-1);$('reset').click();break;
+ case 'lab':labMode=false;part=-days.length;setBonus(100);motivation(0,0);revealMB(0);labState.forEach(s=>{s.step=0;s.answer=-1});lab(0,0);openDay(0);break;
  case 'game':resetGame();break;
  }
  $('toast').hidden=true;window.scrollTo(0,0);sync()
 };
-motivation(0,0);lab(0);revealMB(0);renderGame();route();</script>
+motivation(0,0);lab(0);revealMB(0);renderGame();openDay(0,false);if(!location.hash)location.hash='lab';route();</script>
 </html>
