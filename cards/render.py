@@ -52,7 +52,7 @@ for i,(n,title,sub,*tail) in enumerate(cards,1):
   md+=f'**{h}**　{t}\n\n'
  s+=f'<aside>{key}</aside></main><footer><div>'+shortcuts+''.join(f'<a href="{u[q]}">{q}</a>' for q in links)+'</div><b><a href="#p'+str(i%len(cards)+1)+'">'+('下一页 →' if i<len(cards) else '回到首页')+'</a></b></footer></section>'
  md+='> '+key+'\n\n'+'　'.join(f'[{q}]({u[q]})' for q in links)+'\n\n'
-name='guide'
+name='legacy-guide'
 P(name+'.md').write_bytes(md.encode('utf8'))
 with sync_playwright() as pw:
  b=pw.chromium.launch();page=b.new_page(viewport=dict(width=900,height=1200));page.set_content(s);page.emulate_media(media='print')

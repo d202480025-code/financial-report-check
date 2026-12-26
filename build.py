@@ -1,11 +1,9 @@
-"""Build the single-file classroom from local source and verified attachments."""
-import base64, json, zipfile, html
+"""Build the three interactive sections and standalone Skill archive from source."""
+import json, zipfile
 from pathlib import Path
 root=Path(__file__).resolve().parent
 def read(name):
     return (root/'src'/name).read_text(encoding='utf-8')
-def encode(path):
-    return base64.b64encode((root/path).read_bytes()).decode('ascii')
 def package():
     folder=root/'skill'
     dest=root/'downloads/financial-check.zip'
@@ -22,17 +20,12 @@ def package():
         for name,data in parts.items():
             z.writestr(name,data)
 package()
-files={'财务造假分析工具-HTML报告版.zip':encode('downloads/financial-check.zip'),
-       '审计意见原页.pdf':encode('downloads/audit-pages.pdf'),'四章知识卡.pdf':encode('cards/guide.pdf')}
-for n in [64,28,87,51,43]:
-    files[f'材料{n}.txt']=encode(f'cases/{n}.txt')
 values=json.loads(read('data.json'))
-values.update(files=files,book=encode('downloads/muyuan.html'))
-css='\n'.join(read(n+'.css') for n in ('base','style','quick','four'))
-js='\n'.join(read(n+'.js') for n in ('base','motion','walk','quick','control'))
-out=read('template.html').replace('@@ask',html.escape(read('ask.txt'))).replace('@@css',css).replace('@@js',js)
-for key,value in values.items():
-    out=out.replace('@@'+key,json.dumps(value,ensure_ascii=False))
+css='\n'.join(read(n+'.css') for n in ('base','style','quick','four','game'))
+js='\n'.join(read(n+'.js') for n in ('base','motion','walk','quick','game','control'))
+out=read('template.html').replace('@@game',read('game.html')).replace('@@css',css).replace('@@js',js)
+for key in ('old','refs'):
+    out=out.replace('@@'+key,json.dumps(values[key],ensure_ascii=False))
 assert '@@' not in out
 (root/'index.html').write_bytes(out.encode())
 print('Built',len(out),'characters')

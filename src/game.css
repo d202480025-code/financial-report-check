@@ -1,0 +1,36 @@
+#gameTop,#inspectGame{scroll-margin-top:124px}
+.playfield{display:grid;grid-template-columns:1.03fr 1fr;gap:22px;margin-top:26px;align-items:start}
+.gamePanel,.scoreboard{padding:26px 30px;border-radius:20px;border:1px solid var(--line);background:#fffefa;min-width:0}
+#sliders>div{padding:13px 0;border-bottom:1px solid var(--line)}
+#sliders label,.ledgerHead,#liveRows>div{display:grid;grid-template-columns:1.6fr 1fr 1fr;align-items:center}
+#sliders label{grid-template-columns:1fr auto;font-weight:700}
+#sliders output{font-size:22px;color:#9e471d}
+#sliders input{display:block;width:100%;margin:10px 0;accent-color:#237064;cursor:pointer}
+#sliders small,#targetHint{font-size:15px;color:#5f6967}
+#targetHint{margin:15px 0 8px}
+#lock{width:100%}
+#lock:disabled{color:#536561;background:#e2e9e6;cursor:default;opacity:1}
+.scoreboard{background:#153f3e;color:#faf6e8;position:relative;overflow:hidden}
+.scoreboard .between span{font-size:15px;color:#b6d6c9}
+.gameNum b{font:600 58px/1.3 Georgia,serif;font-variant-numeric:lining-nums tabular-nums}
+#profitGap{font-size:15px;margin-left:10px;color:#ffcc91}
+#profitGap.hit{color:#abefcc}
+.meter{background:#39615e;border-radius:8px;height:9px;position:relative;margin-top:8px}
+#profitBar{height:100%;background:#ffbe78;border-radius:8px;transition:width .15s}
+.meter i{position:absolute;left:75%;height:19px;top:-5px;width:2px;background:white}
+.barLabel{text-align:center;padding-left:50%;font-size:14px;margin:6px 0 14px}
+.ledgerHead{font-size:14px;color:#bbd7d0;padding-bottom:7px}
+#liveRows>div{border-top:1px solid #ffffff26;font-size:17px;padding:6px 0}
+#liveRows>div>*:not(:first-child),.ledgerHead>*:not(:first-child){text-align:right}
+.diff{color:#ffbe78}.cashInfo{color:#d1e5da;margin-top:12px;font-size:15px}
+#score{font-size:15px;color:#26675f}.adjusted{margin:23px 0 14px;padding:14px 16px;background:#edf4f1;border-radius:12px}
+#inspectGame h2{font-size:23px}#evidence{display:grid;gap:9px}#evidence button{text-align:left}
+#clue,#findings{font-size:16px}#undoLock{border:0;display:block;margin-top:18px;padding-left:0}
+body.playing .control{display:none}body.playing{padding-bottom:0}
+@media(max-width:800px){.playfield{grid-template-columns:1fr;gap:14px}.gamePanel,.scoreboard{padding:16px}.gameNum b{font-size:43px}#sliders>div{padding:9px 0}#game .intro{font-size:16px}#liveRows>div{font-size:15px}.scoreboard .between span{font-size:13px}#profitGap{font-size:13px;margin-left:5px}
+#editGame:before{content:attr(data-total);display:block;position:sticky;top:96px;background:#153f3e;color:#fff8ee;border-radius:8px;padding:10px 12px;margin-bottom:10px;z-index:1;font-size:16px}}
+
+.gamePanel .first strong{font-size:23px}
+#sliders input{height:9px;margin:16px 0;border-radius:10px}
+#evidence button[aria-pressed=true]{opacity:1}
+@media(max-width:480px){.gamePanel .first strong{font-size:18px}#sliders output{font-size:19px}#editGame:before{font-size:14px;padding:9px 7px}}

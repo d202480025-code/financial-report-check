@@ -9,7 +9,7 @@
 .reads span{font-weight:700;color:var(--muted);font-size:15px}
 .library{display:flex;flex-wrap:wrap;gap:18px;align-items:center;padding:20px 0;border-top:1px solid var(--line)}
 #mini,#quiz,#annual,#reading,#ten,#caseTabs,#targetBox,#study,#try{scroll-margin-top:110px}
-header nav{grid-template-columns:repeat(4,1fr)}
+header nav{grid-template-columns:repeat(3,1fr)}
 @media(max-width:740px){.reads{display:block}.library{gap:10px;font-size:14px}header nav a{white-space:nowrap;font-size:14px;padding-inline:2px}header nav{display:grid;width:100%;gap:3px}header nav i{display:none}#mini,#quiz,#annual,#reading,#ten,#caseTabs,#targetBox,#study,#try{scroll-margin-top:132px}}
 
 #sample{scroll-margin-top:128px}
