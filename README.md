@@ -1,3 +1,7 @@
+## 先胜后战 01 公开资料
+
+本期视频的讲稿、查账表、估值台、年报和封面见 [episode-01](episode-01/)。电子书不包含在公开资料包中。
+
 # 先胜后战 01 · 如何用 AI 筛查财报疑点
 
 [打开互动网页](https://d202480025-code.github.io/financial-report-check/)　·　[下载 Skill ZIP](https://d202480025-code.github.io/financial-report-check/downloads/financial-check.zip)　·　[阅读 Markdown 知识卡](cards/guide.md)　·　[全套资料 ZIP](https://github.com/d202480025-code/financial-report-check/archive/refs/heads/main.zip)

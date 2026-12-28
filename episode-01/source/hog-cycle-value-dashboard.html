@@ -1,0 +1,330 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>猪周期估值台</title><style>:root{--bg:#f6f4ef;--panel:#fffdf8;--line:#e6e1d6;--fg:#1f2328;--mut:#6b6f76;--acc:#b5651d;--blue:#2f6fb0;--soft:#f0ebe1}
+@media (prefers-color-scheme:dark){:root{--bg:#121417;--panel:#1a1d21;--line:#2b2f35;--fg:#e9e6df;--mut:#9aa0a8;--acc:#e0a35a;--blue:#7fb0e6;--soft:#22262b}}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--fg);font:15.5px/1.8 -apple-system,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif}
+a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline}
+header{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.bar{max-width:1140px;margin:0 auto;padding:10px 24px;display:flex;align-items:center;gap:30px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;color:var(--fg)}.brand:hover{text-decoration:none}
+.logo{font-size:22px;color:var(--acc)}.brand b{font-size:15px}.brand small{display:block;color:var(--mut);font-size:11.5px;line-height:1.2}
+nav{display:flex;gap:4px;flex-wrap:wrap}nav a{color:var(--mut);padding:6px 12px;border-radius:999px;font-size:14px}
+nav a.on,nav a:hover{background:var(--soft);color:var(--fg);text-decoration:none}
+main{max-width:1140px;margin:0 auto;padding:34px 24px 60px}
+section{display:none}section.on{display:block}
+.eyebrow{font-size:12px;letter-spacing:.08em;color:var(--acc);margin:0 0 6px;font-weight:600}
+h1{font-size:30px;line-height:1.35;margin:0 0 10px;font-family:"Songti SC","Noto Serif SC",serif;font-weight:700}
+h3{font-size:16.5px;margin:2px 0 6px;line-height:1.5}
+.lead{color:var(--mut);margin:0 0 24px;max-width:800px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px 20px}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:0 0 16px}.kpis.two{grid-template-columns:1fr 1fr}
+.kpi{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px 18px}
+.kpi label{font-size:12.5px;color:var(--mut)}.kpi .v{font-size:30px;font-weight:700;line-height:1.3;margin-top:4px}
+.kpi .v small{font-size:13px;color:var(--mut);font-weight:400;margin-left:4px}.kpi .s{font-size:12px;color:var(--mut)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}.grid3{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.chart svg{width:100%;height:auto;display:block}.chart .grid{stroke:var(--line);stroke-width:1}.chart .hl{stroke:var(--mut);stroke-dasharray:3 4}
+.chart .ax{fill:var(--mut);font-size:12px}.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:12.5px;color:var(--mut);margin-top:6px}
+.legend i{display:inline-block;width:14px;height:3px;border-radius:2px;margin-right:6px;vertical-align:middle}
+table{border-collapse:collapse;width:100%;font-size:14px;margin:8px 0}th,td{border-bottom:1px solid var(--line);padding:7px 8px;text-align:left}
+th{color:var(--mut);font-weight:500;font-size:12.5px}td b{color:var(--acc)}
+.note{font-size:12.5px;color:var(--mut)}
+ol.steps{margin:0;padding-left:20px}ol.steps li{margin:6px 0}
+.card .n{color:var(--acc);font-weight:700;font-size:13px}.card p{color:var(--mut);margin:2px 0 10px}
+.links{display:grid;gap:3px;font-size:13px;border-top:1px solid var(--line);padding-top:10px}.links b{font-weight:600;margin-right:8px;color:var(--fg)}
+.note-box{margin-top:16px}
+.src{list-style:none;padding:0;margin:0}.src li{margin:7px 0}.src .t{font-size:11px;color:var(--mut);border:1px solid var(--line);border-radius:6px;padding:1px 6px;margin-right:8px}
+.calc-wrap{display:grid;grid-template-columns:minmax(300px,420px) 1fr;gap:16px;align-items:start}
+#out{position:sticky;top:76px}
+fieldset{border:0;padding:0;margin:14px 0 0}legend{font-weight:600;font-size:13.5px;margin-bottom:6px}
+#calc label{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:5px 0;border-bottom:1px dashed var(--line);font-size:13.5px}
+#calc label span{display:flex;gap:8px;align-items:baseline}.how{font-size:11.5px}
+#calc input{width:96px;padding:5px 8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--fg);font:inherit;text-align:right}
+.btns{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:8px}
+button{border:1px solid var(--line);background:var(--soft);color:var(--fg);border-radius:999px;padding:5px 12px;font:inherit;font-size:13px;cursor:pointer}button:hover{border-color:var(--acc)}
+.art{max-width:820px}.art .panel{margin:14px 0}.art ul{margin:4px 0;padding-left:20px}.art p{margin:6px 0}
+.art section,.art{display:block}
+footer{max-width:1140px;margin:0 auto;padding:18px 24px 40px;color:var(--mut);font-size:12.5px;border-top:1px solid var(--line)}
+@media(max-width:880px){.kpis{grid-template-columns:1fr 1fr}.grid2,.grid3,.calc-wrap{grid-template-columns:1fr}#out{position:static}h1{font-size:24px}}
+button.on{border-color:var(--acc);color:var(--acc);background:var(--panel)}
+</style></head><body>
+<header><div class="bar"><a class="brand" href="#dash"><span class="logo">◐</span><span><b>猪周期估值台</b><small>开源研究 · 成本差估值法</small></span></a><nav><a href="#dash">周期看板</a><a href="#center">价格与中枢</a><a href="#calc-tab">估值计算器</a><a href="#sell">卖点预估</a><a href="#theory">理论与结论</a><a href="#sources">数据与来源</a></nav></div></header>
+<main><section id="dash"><p class="eyebrow">周期看板 · 数据每日更新</p><h1>现在处在猪周期的哪里？</h1>
+<p class="lead">看四个数：猪价、猪粮比、能繁母猪、仔猪价。能繁母猪领先肥猪出栏约 10 个月，仔猪价格反映养殖户对未来的预期。</p>
+<div class="kpis"><div class="kpi"><label>全国活猪价（集贸）</label><div class="v"><span id="k-price">—</span><small>元/kg</small></div><div class="s" id="k-price-t"></div></div>
+<div class="kpi"><label>猪粮比</label><div class="v"><span id="k-ratio">—</span><small>: 1</small></div><div class="s" id="k-ratio-t"></div></div>
+<div class="kpi"><label>能繁母猪存栏</label><div class="v"><span id="k-sows">—</span><small>万头</small></div><div class="s" id="k-sows-t"></div></div>
+<div class="kpi"><label>仔猪价格（集贸）</label><div class="v"><span id="k-piglet">—</span><small>元/kg</small></div><div class="s" id="k-piglet-t"></div></div></div>
+<div class="panel"><p class="eyebrow">能繁母猪 · 领先约 10 个月 · 国家调控区间</p><div id="chart-sows" class="chart"></div>
+<p class="note">深绿线是农业农村部定的“正常保有量”，浅绿是绿区（正常波动），黄是黄区（大幅波动，启动调控），淡红是红区（过度波动）。这条线是动态调整的，三版方案各不相同：
+<a href="https://fgs.moa.gov.cn/flfg/202109/t20210923_6377327.htm" target=_blank rel=noopener>2021 年 9 月</a> 定 4,100 万头，绿区 95%–105%，黄区 90%–110%；
+<a href="https://xmsyj.moa.gov.cn/gzdt/202402/t20240229_6449331.htm" target=_blank rel=noopener>2024 年 2 月</a> 改为 3,900 万头，绿区 92%–105%，黄区 85%–110%；
+<a href="https://www.agri.cn/zx/hxgg/202605/t20260514_8836581.htm" target=_blank rel=noopener>2026 年 5 月</a> 改为 3,750 万头，绿区 92%–103%，黄区 88%–106%。
+2021 年 9 月以前没有调控方案，不画区间。2021 年以前只有年末、季末数，来自统计年鉴和国家统计局（每点出处见 <a href="https://d202480025-code.github.io/hog-cycle-value/data/sows_before_2021.csv">CSV</a>），横轴压缩；2021 年以后是月度数，横轴放大，季末点标了数值。</p>
+<p class="eyebrow" style="margin-top:14px">三版方案的区间（万头）</p>
+<table><tr><th>适用时间</th><th>正常保有量</th><th>绿区</th><th>黄区</th><th>红区</th></tr><tbody id="sow-zones"></tbody></table>
+<p class="eyebrow" style="margin-top:14px">各区间的调控手段（三版大体相同，以现行 2026 年版为准）</p>
+<table><tr><th>区间</th><th>母猪偏少时</th><th>母猪偏多时</th></tr>
+<tr><td>绿区<br><span class="note">正常波动</span></td><td colspan="2">以市场调节为主，原则上不启动调控；常态化监测，定期发布信息。</td></tr>
+<tr><td>黄区<br><span class="note">大幅波动</span></td><td>加密发布预警、引导预期；农业农村部引导大型养殖企业合理增产，地方督促产能调控场减缓淘汰母猪、增加补栏；向降幅较大的省份发预警函。</td><td>加密发布预警、引导调减；大型企业作出产能调减承诺并接受窗口指导（2026 年版新增），调控场延迟补栏、加快淘汰低产母猪；向增幅较大的省份发预警函。</td></tr>
+<tr><td>红区<br><span class="note">过度波动</span></td><td>向调控不力的省份发预警函，督促采取补贴、信贷、贴息等政策，尽快恢复存栏。</td><td>向调控不力的省份发预警函，全面强化调减：加大低产母猪淘汰，暂缓补栏和新建、扩建猪场。</td></tr></table>
+<p class="note">原文见上面三个链接的第三部分（2026 年版为第二部分）。2021 年版的黄、红区措施由省市县政府督促，2024 年起改为各级农业农村部门。</p></div>
+<div class="panel" style="margin-top:16px"><p class="eyebrow">猪粮比 · 低于 5:1 触发收储</p><div id="chart-ratio" class="chart"></div>
+<p class="note">2004 年底至 2021 年 3 月取自农业农村部每月《全国畜产品和饲料价格情况》和《农产品供需形势分析月报》原文（集贸口径：活猪价 ÷ 玉米价）；个别月份由次月报告里的“比上月升降几个点”回算，或用当月周报的活猪价 ÷ 玉米价，每行的算法和原文链接见 <a href="https://d202480025-code.github.io/hog-cycle-value/data/hog_grain_ratio_2005-2021.csv">CSV</a>。原文缺的月份和与另一份整理对不上的 5 个月，用 <a href="https://maxquantlab.github.io/HogCycleResearch/" target=_blank rel=noopener>MaxQuant 研究台</a>整理的同口径数补；2008 年 4 月至 2009 年 10 月等约 30 个月两边都没有，图上断开。2021 年 4 月起为发改委口径（生猪出场价 ÷ 玉米批发价），两个口径数值相近但不完全相同。预警线按现行预案；早年月报用的盈亏平衡点不同（如 2006 年月报写 5.5:1）。</p></div>
+<div class="panel" style="margin-top:16px"><p class="eyebrow">怎么读</p><ol class="steps">
+<li>能繁母猪减少，约 10 个月后肥猪供给才减少。所以母猪降了、猪价还在跌，并不矛盾。</li>
+<li>猪粮比低于 5:1 时，国家会启动收储，这相当于给低谷价格托个底。它影响低谷有多深，不影响长期平均。</li>
+<li>高价通常只维持 5–6 个月，近两轮比以前更短。</li></ol></div></section><section id="center"><p class="eyebrow">价格与中枢</p><h1>猪价围着散户完全成本上下摆动</h1>
+<p class="lead">蓝线是每月猪价，橙线是当年散户的完全成本（含自家劳动的工钱）。单年偏离很大，但一个完整周期平均下来，价格正好落在橙线上。这就是“长期价格中枢”。</p>
+<div class="panel"><div class="btns"><span class="note">价格口径：</span><button type="button" data-real="1">扣除通胀（按最近一年物价）</button><button type="button" data-real="0">当年价</button></div>
+<div id="chart-center" class="chart"></div>
+<p class="note">二十年里物价涨了约一半，直接比较 2006 年和今天的猪价会失真。默认按国家统计局 CPI（<a href="https://data.worldbank.org/indicator/FP.CPI.TOTL.ZG?locations=CN" target=_blank rel=noopener>世界银行转列</a>，<a href="https://d202480025-code.github.io/hog-cycle-value/data/cpi_annual.csv">CSV</a>）把每年价格换算成最近一年的物价。同一年的猪价和成本一起换算，所以“猪价 ÷ 成本”的比值不受影响。红色虚线是估值计算器默认的长期猪价路径，按 2026 年物价表示，不含未来通胀。</p></div>
+<div class="grid2" style="margin-top:16px"><div class="panel"><p class="eyebrow">周期平均：猪价 ÷ 散户完全成本</p>
+<table><tr><th>时段</th><th>平均猪价</th><th>散户完全成本</th><th>比值</th></tr><tbody id="center-table"></tbody></table>
+<p class="note">单位：<span id="center-unit"></span>。</p>
+<p class="note">2019–2020 年非洲猪瘟属于极端事件，不计入。2021 年只有 4–12 月数据，2025 年只有 1–8 月。</p></div>
+<div class="panel"><p class="eyebrow">历次周期高低点</p><table>
+<tr><th>轮次</th><th>低点</th><th>高点月</th><th>高点 ÷ 当年成本</th></tr>
+<tr><td>2010–2014</td><td>9.53（2010-04）</td><td>19.68（2011-09）</td><td>1.51</td></tr>
+<tr><td>2014–2018</td><td>11.12（2014-04）</td><td>20.45（2016-05）</td><td>1.36</td></tr>
+<tr><td>2018–2021 非瘟</td><td>10.57（2018-05）</td><td>37.15（2020-08）</td><td>1.76</td></tr>
+<tr><td>2022–2023</td><td>12.76（2022-03）</td><td>26.64（2022-10）</td><td>约 1.71</td></tr>
+<tr><td>2023–</td><td>14.35（2023-07）</td><td>20.35（2024-08）</td><td>约 1.37</td></tr></table>
+<p class="note">月均价，元/kg，当年价。高于成本 1.2 倍的月份：第三轮 16 个月，近两轮只有 5–6 个月。</p></div></div></section><section id="calc-tab"><p class="eyebrow">估值计算器</p><h1>用成本差估一家猪企值多少钱</h1>
+<p class="lead">行业参数本站给出默认值；公司参数需要你自己从年报里算，每一项点“怎么算”可以看到文字报告里的方法和依据。默认填的是示例：某头部猪企。</p>
+<div class="calc-wrap"><form id="calc" class="panel" onsubmit="return false">
+<div class="btns"><button type="button" data-preset="example">示例：某头部猪企</button><button type="button" data-preset="blank">清空公司参数</button></div>
+<div class="btns"><span class="note">长期猪价路径：</span><button type="button" data-path="slow">慢</button><button type="button" data-path="base">基准</button><button type="button" data-path="fast">快</button></div>
+<fieldset><legend>行业参数（本站给出默认值）</legend><label><span>长期猪价 2028 年（元/kg）<a class="how" href="https://github.com/d202480025-code/hog-cycle-value/blob/main/REPORT.md#p-price" target=_blank rel=noopener>怎么算</a></span><input name="a2028" type="number" step="any"></label><label><span>长期猪价 2031 年<a class="how" href="https://github.com/d202480025-code/hog-cycle-value/blob/main/REPORT.md#p-price" target=_blank rel=noopener>怎么算</a></span><input name="a2031" type="number" step="any"></label><label><span>长期猪价 2040 年<a class="how" href="https://github.com/d202480025-code/hog-cycle-value/blob/main/REPORT.md#p-price" target=_blank rel=noopener>怎么算</a></span><input name="a2040" type="number" step="any"></label><label><span>长期猪价 2050 年及以后<a class="how" href="https://github.com/d202480025-code/hog-cycle-value/blob/main/REPORT.md#p-price" target=_blank rel=noopener>怎么算</a></span><input name="a2050" type="number" step="any"></label><label><span>低谷还剩多久（年）<a class="how" href="https://github.com/d202480025-code/hog-cycle-value/blob/main/REPORT.md#p-trough" target=_blank rel=noopener>怎么算</a></span><input name="trough" type="number" step="any"></label><label><span>低谷每公斤盈亏（元）<a class="how" href="https://github.com/d202480025-code/hog-cycle-value/blob/main/REPORT.md#p-trough" target=_blank rel=noopener>怎么算</a></span><input name="loss" type="number" step="any"></label><label><span>低谷后高位：第一年每公斤多赚（元）<a class="how" href="https://github.com/d202480025-code/hog-cycle-value/blob/main/REPORT.md#p-peak" target=_blank rel=noopener>怎么算</a></span><input name="peak" type="number" step="any"></label></fieldset><fieldset><legend>公司参数（你自己算）</legend><label><span>正常化年出栏（万头）<a class="how" href="https://github.com/d202480025-code/hog-cycle-value/blob/main/REPORT.md#p-output" target=_blank rel=noopener>怎么算</a></span><input name="H" type="number" step="any"></label><label><span>出栏均重（kg/头）<a class="how" href="https://github.com/d202480025-code/hog-cycle-value/blob/main/REPORT.md#p-output" target=_blank rel=noopener>怎么算</a></span><input name="W" type="number" step="any"></label><label><span>稳态完全成本（元/kg）<a class="how" href="https://github.com/d202480025-code/hog-cycle-value/blob/main/REPORT.md#p-cost" target=_blank rel=noopener>怎么算</a></span><input name="cost" type="number" step="any"></label><label><span>卖价折价（元/kg）<a class="how" href="https://github.com/d202480025-code/hog-cycle-value/blob/main/REPORT.md#p-disc" target=_blank rel=noopener>怎么算</a></span><input name="disc" type="number" step="any"></label><label><span>归母净资产（亿元）<a class="how" href="https://github.com/d202480025-code/hog-cycle-value/blob/main/REPORT.md#p-book" target=_blank rel=noopener>怎么算</a></span><input name="book" type="number" step="any"></label><label><span>少数股东占利润（%）<a class="how" href="https://github.com/d202480025-code/hog-cycle-value/blob/main/REPORT.md#p-minority" target=_blank rel=noopener>怎么算</a></span><input name="minority" type="number" step="any"></label><label><span>总股本（亿股，扣库存股）<a class="how" href="https://github.com/d202480025-code/hog-cycle-value/blob/main/REPORT.md#p-shares" target=_blank rel=noopener>怎么算</a></span><input name="shares" type="number" step="any"></label><label><span>当前股价（元）<a class="how" href="https://github.com/d202480025-code/hog-cycle-value/blob/main/REPORT.md#p-shares" target=_blank rel=noopener>怎么算</a></span><input name="price" type="number" step="any"></label><label><span>要另外偿还的有息负债（亿元）<a class="how" href="https://github.com/d202480025-code/hog-cycle-value/blob/main/REPORT.md#p-debt" target=_blank rel=noopener>怎么算</a></span><input name="debt" type="number" step="any"></label><label><span>可动用现金 + 未用授信（亿元，选填）<a class="how" href="https://github.com/d202480025-code/hog-cycle-value/blob/main/REPORT.md#p-debt" target=_blank rel=noopener>怎么算</a></span><input name="cash" type="number" step="any"></label></fieldset><fieldset><legend>你的要求</legend><label><span>要求年回报（%）<a class="how" href="https://github.com/d202480025-code/hog-cycle-value/blob/main/REPORT.md#p-rate" target=_blank rel=noopener>怎么算</a></span><input name="r" type="number" step="any"></label><label><span>长期增长（%）<a class="how" href="https://github.com/d202480025-code/hog-cycle-value/blob/main/REPORT.md#p-rate" target=_blank rel=noopener>怎么算</a></span><input name="g" type="number" step="any"></label><label><span>长期通胀（%）<a class="how" href="https://github.com/d202480025-code/hog-cycle-value/blob/main/REPORT.md#p-rate" target=_blank rel=noopener>怎么算</a></span><input name="pi" type="number" step="any"></label></fieldset></form><div class="panel" id="out"></div></div>
+<p class="note">算法：每公斤赚的钱 m =（长期猪价 − 卖价折价 − 公司成本），锚点之间按直线连接；每年利润 = m × 年出栏公斤数，扣 g × 净资产作再投入，按要求回报折现 80 年再加永续值；再加低谷和高位两段，扣少数股东，除以总股本。与文字报告里的 Python 版本是同一算法。</p></section><section id="sell"><p class="eyebrow">卖点预估</p><h1>什么时候卖：敬请期待</h1>
+<p class="lead">本站目前只回答“什么价格买入划算”。周期高点怎么判断、分几档卖，是下一阶段的研究，完成后会放在这里，并同步更新文字报告。</p>
+<div class="panel"><p>敬请期待。</p></div></section><section id="theory"><p class="eyebrow">理论与结论</p><h1>七条结论，每一条都能点开核对</h1>
+<p class="lead">理论：出自哪本书、哪篇论文。数据：原始出处。推理：依赖什么假设、怎么想的、可能错在哪。</p>
+<div class="grid3"><div class="panel card"><div class="n">01</div><h3>长期看，猪价等于“最贵那批必需产能”的完全成本</h3><p>2010–2017 年两轮周期，平均猪价 ÷ 散户完全成本 = 0.99；2021–2025 年 = 1.01（另一套数据核对为 1.03）。</p>
+<div class="links"><div><b>理论</b><a href="https://www.econlib.org/library/Marshall/marP.html" target=_blank rel=noopener>马歇尔《经济学原理》(1890)：长期正常价格 ↗</a> · <a href="https://www.econlib.org/library/Ricardo/ricP.html" target=_blank rel=noopener>李嘉图《政治经济学及赋税原理》(1817)：级差地租 ↗</a></div><div><b>数据</b><a href="https://www.pwsannong.com/booklib/yearData/excel?ID=12003&amp;SiteID=123" target=_blank rel=noopener>《全国饲养业产品成本与收益》2009–2017 ↗</a> · <a href="https://www.zgtjcbs.com/data/attachement/pdf/site2/20211111/1636611914406.pdf" target=_blank rel=noopener>《全国农产品成本收益资料汇编 2021》散养生猪表 ↗</a> · <a href="https://www.moa.gov.cn/ztzl/szcpxx/jdsj/" target=_blank rel=noopener>农业农村部等五部门：生猪生产月度数据 ↗</a> · <a href="https://maxquantlab.github.io/HogCycleResearch/observations.csv" target=_blank rel=noopener>MaxQuant 猪周期研究台：观测数据（带原表链接） ↗</a> · <a href="https://d202480025-code.github.io/hog-cycle-value/data/annual_cost_center.csv">本站：年度价格与成本中枢（CSV）</a></div><div><b>推理</b><a href="https://d202480025-code.github.io/hog-cycle-value/claims/c1.html">假设、思路与可能的错误 →</a></div></div></div><div class="panel card"><div class="n">02</div><h3>猪企赚的是“成本差”，不是猪价</h3><p>每公斤赚的钱 m = 长期猪价 − 卖价折价 − 公司完全成本。猪价是全行业共享的，成本差才是公司自己的。</p>
+<div class="links"><div><b>理论</b><a href="https://www.econlib.org/library/Ricardo/ricP.html" target=_blank rel=noopener>李嘉图《政治经济学及赋税原理》(1817)：级差地租 ↗</a> · Greenwald &amp; Kahn《竞争优势：透视企业护城河》(2005)</div><div><b>数据</b><a href="https://www.moa.gov.cn/ztzl/szcpxx/jdsj/" target=_blank rel=noopener>农业农村部等五部门：生猪生产月度数据 ↗</a> · <a href="https://github.com/d202480025-code/hog-cycle-value/blob/main/REPORT.md" target=_blank rel=noopener>文字研究报告：每个参数怎么算 ↗</a></div><div><b>推理</b><a href="https://d202480025-code.github.io/hog-cycle-value/claims/c2.html">假设、思路与可能的错误 →</a></div></div></div><div class="panel card"><div class="n">03</div><h3>成本差会慢慢变小：长期猪价从 13.6 逐步降到 12.2</h3><p>散户退出、技术扩散，边际成本下移；政策要保中小规模场，所以不会降到美国那样龙头几乎不赚。</p>
+<div class="links"><div><b>理论</b>Greenwald &amp; Kahn《竞争优势：透视企业护城河》(2005) · <a href="https://ers.usda.gov/amber-waves/2008/april/technology-larger-farm-size-increased-productivity-on-u-s-hog-farms" target=_blank rel=noopener>美国农业部经济研究局：美国养猪业规模化与生产率 ↗</a></div><div><b>数据</b><a href="https://www.moa.gov.cn/ztzl/szcpxx/jdsj/" target=_blank rel=noopener>农业农村部等五部门：生猪生产月度数据 ↗</a> · <a href="https://www.news.cn/20260929/cff0c89bfe6d43148a5d7e5c0e7992c0/c.html" target=_blank rel=noopener>“十五五”生猪产业规划报道（新华网） ↗</a> · <a href="https://www.stats.gov.cn/sj/zxfbhjd/202610/t20261019_1965646.html" target=_blank rel=noopener>国家统计局：2026 年前三季度生猪生产 ↗</a></div><div><b>推理</b><a href="https://d202480025-code.github.io/hog-cycle-value/claims/c3.html">假设、思路与可能的错误 →</a></div></div></div><div class="panel card"><div class="n">04</div><h3>公司稳态成本：从最新成本出发，只扣真实能省下的钱</h3><p>最新完全成本 − 利息节省 − 折旧到期的净节余（扣维持性开支）− 闲置产能恢复。会计上的节省不等于真省钱。</p>
+<div class="links"><div><b>理论</b><a href="https://www.berkshirehathaway.com/letters/1986.html" target=_blank rel=noopener>巴菲特 1986 年致股东信：所有者盈余 ↗</a></div><div><b>数据</b><a href="https://github.com/d202480025-code/hog-cycle-value/blob/main/REPORT.md" target=_blank rel=noopener>文字研究报告：每个参数怎么算 ↗</a></div><div><b>推理</b><a href="https://d202480025-code.github.io/hog-cycle-value/claims/c4.html">假设、思路与可能的错误 →</a></div></div></div><div class="panel card"><div class="n">05</div><h3>周期：先扣眼前的低谷，再加低谷之后的高位</h3><p>长期平均里本来就包含高点和低点。站在底部估值，只扣低、不加高，结果会系统性偏低。</p>
+<div class="links"><div><b>理论</b><a href="https://doi.org/10.2307/1881734" target=_blank rel=noopener>Ezekiel (1938) The Cobweb Theorem：蛛网模型 ↗</a> · <a href="https://cambridge.org/core/services/aop-cambridge-core/content/view/EF014F2F0378CB5CE259E12E5CDD5C2D/S1053837222000116a.pdf/cobweb_theory_market_stability_and_price_expectations.pdf" target=_blank rel=noopener>蛛网理论综述（Journal of the History of Economic Thought） ↗</a> · <a href="https://www.mckinsey.com/capabilities/strategy-and-corporate-finance/our-insights/how-to-value-cyclical-companies" target=_blank rel=noopener>McKinsey：How to value cyclical companies ↗</a></div><div><b>数据</b><a href="https://www.dce.com.cn/" target=_blank rel=noopener>大连商品交易所：生猪期货 ↗</a> · <a href="https://www.jgjcndrc.org.cn/" target=_blank rel=noopener>国家发改委价格监测中心：出场价与猪粮比 ↗</a> · <a href="https://www.stats.gov.cn/sj/zxfbhjd/202610/t20261019_1965646.html" target=_blank rel=noopener>国家统计局：2026 年前三季度生猪生产 ↗</a> · <a href="https://d202480025-code.github.io/hog-cycle-value/data/sows.csv">本站：能繁母猪（CSV）</a></div><div><b>推理</b><a href="https://d202480025-code.github.io/hog-cycle-value/claims/c5.html">假设、思路与可能的错误 →</a></div></div></div><div class="panel card"><div class="n">06</div><h3>折现：要求 10% 年回报，长期增长 1%</h3><p>内在价值 = 未来每年能拿走的钱，按你要求的回报率折回今天再加总。很远的年份用永续增长公式一次加完。</p>
+<div class="links"><div><b>理论</b>Williams《投资价值理论》(1938)：现金流折现 · <a href="https://doi.org/10.2307/1927792" target=_blank rel=noopener>Gordon (1959) Dividends, Earnings, and Stock Prices：永续增长模型 ↗</a> · <a href="https://pages.stern.nyu.edu/~adamodar/New_Home_Page/littlebook/commodityvaluedrivers.htm" target=_blank rel=noopener>Damodaran：周期与大宗商品公司估值 ↗</a> · <a href="https://www.mckinsey.com/capabilities/strategy-and-corporate-finance/our-insights/how-to-value-cyclical-companies" target=_blank rel=noopener>McKinsey：How to value cyclical companies ↗</a></div><div><b>数据</b><a href="https://github.com/d202480025-code/hog-cycle-value/blob/main/REPORT.md" target=_blank rel=noopener>文字研究报告：每个参数怎么算 ↗</a></div><div><b>推理</b><a href="https://d202480025-code.github.io/hog-cycle-value/claims/c6.html">假设、思路与可能的错误 →</a></div></div></div><div class="panel card"><div class="n">07</div><h3>不确定的价值单独列出，不放进基准</h3><p>停建产能、疫病冲击、粮价回归、基因与海外业务都有价值，但不确定。单列出来，由读者自己判断。</p>
+<div class="links"><div><b>理论</b>Dixit &amp; Pindyck《不确定条件下的投资》(1994)：期权思维</div><div><b>数据</b><a href="https://www.genusplc.com/media/glah32tg/genus-annual-report-2025.pdf" target=_blank rel=noopener>Genus（种猪公司 PIC 母公司）2025 年报 ↗</a> · <a href="https://www.news.cn/20260929/cff0c89bfe6d43148a5d7e5c0e7992c0/c.html" target=_blank rel=noopener>“十五五”生猪产业规划报道（新华网） ↗</a></div><div><b>推理</b><a href="https://d202480025-code.github.io/hog-cycle-value/claims/c7.html">假设、思路与可能的错误 →</a></div></div></div></div>
+<div class="panel note-box"><p class="eyebrow">只谈买点</p><p>这套方法回答的是“什么价格买入划算”。猪价高点时股价往往也在高位，如果在周期高点卖出，收益可能不错，但卖出需要另一套方法，见“<a href="#sell">卖点预估</a>”（研究中）。</p></div></section><section id="sources"><p class="eyebrow">数据与来源</p><h1>全部出处，可下载、可复算</h1>
+<p class="lead">本站 CSV 的每一行都带官方原表链接。每日更新脚本只拉取公开数据、重算图表，不改结论文字。</p>
+<div class="panel"><ul class="src"><li><span class="t">理论</span><a href="https://www.econlib.org/library/Marshall/marP.html" target=_blank rel=noopener>马歇尔《经济学原理》(1890)：长期正常价格 ↗</a></li><li><span class="t">理论</span><a href="https://www.econlib.org/library/Ricardo/ricP.html" target=_blank rel=noopener>李嘉图《政治经济学及赋税原理》(1817)：级差地租 ↗</a></li><li><span class="t">理论</span><a href="https://doi.org/10.2307/1881734" target=_blank rel=noopener>Ezekiel (1938) The Cobweb Theorem：蛛网模型 ↗</a></li><li><span class="t">理论</span><a href="https://cambridge.org/core/services/aop-cambridge-core/content/view/EF014F2F0378CB5CE259E12E5CDD5C2D/S1053837222000116a.pdf/cobweb_theory_market_stability_and_price_expectations.pdf" target=_blank rel=noopener>蛛网理论综述（Journal of the History of Economic Thought） ↗</a></li><li><span class="t">理论</span>Williams《投资价值理论》(1938)：现金流折现</li><li><span class="t">理论</span><a href="https://doi.org/10.2307/1927792" target=_blank rel=noopener>Gordon (1959) Dividends, Earnings, and Stock Prices：永续增长模型 ↗</a></li><li><span class="t">理论</span><a href="https://www.berkshirehathaway.com/letters/1986.html" target=_blank rel=noopener>巴菲特 1986 年致股东信：所有者盈余 ↗</a></li><li><span class="t">理论</span><a href="https://pages.stern.nyu.edu/~adamodar/New_Home_Page/littlebook/commodityvaluedrivers.htm" target=_blank rel=noopener>Damodaran：周期与大宗商品公司估值 ↗</a></li><li><span class="t">理论</span><a href="https://www.mckinsey.com/capabilities/strategy-and-corporate-finance/our-insights/how-to-value-cyclical-companies" target=_blank rel=noopener>McKinsey：How to value cyclical companies ↗</a></li><li><span class="t">理论</span>Greenwald &amp; Kahn《竞争优势：透视企业护城河》(2005)</li><li><span class="t">理论</span>Dixit &amp; Pindyck《不确定条件下的投资》(1994)：期权思维</li><li><span class="t">理论</span><a href="https://ers.usda.gov/amber-waves/2008/april/technology-larger-farm-size-increased-productivity-on-u-s-hog-farms" target=_blank rel=noopener>美国农业部经济研究局：美国养猪业规模化与生产率 ↗</a></li><li><span class="t">数据</span><a href="https://www.pwsannong.com/booklib/yearData/excel?ID=12003&amp;SiteID=123" target=_blank rel=noopener>《全国饲养业产品成本与收益》2009–2017 ↗</a></li><li><span class="t">数据</span><a href="https://www.zgtjcbs.com/data/attachement/pdf/site2/20211111/1636611914406.pdf" target=_blank rel=noopener>《全国农产品成本收益资料汇编 2021》散养生猪表 ↗</a></li><li><span class="t">数据</span><a href="https://www.ndrc.gov.cn/fzggw/jgsj/jgs/sjdt/201005/t20100525_1109740.html" target=_blank rel=noopener>国家发改委价格司：规模生猪成本 2006–2008 ↗</a></li><li><span class="t">数据</span><a href="https://www.moa.gov.cn/ztzl/szcpxx/jdsj/" target=_blank rel=noopener>农业农村部等五部门：生猪生产月度数据 ↗</a></li><li><span class="t">数据</span><a href="https://www.stats.gov.cn/sj/zxfbhjd/202610/t20261019_1965646.html" target=_blank rel=noopener>国家统计局：2026 年前三季度生猪生产 ↗</a></li><li><span class="t">数据</span><a href="https://www.jgjcndrc.org.cn/" target=_blank rel=noopener>国家发改委价格监测中心：出场价与猪粮比 ↗</a></li><li><span class="t">数据</span><a href="https://www.dce.com.cn/" target=_blank rel=noopener>大连商品交易所：生猪期货 ↗</a></li><li><span class="t">数据</span><a href="https://maxquantlab.github.io/HogCycleResearch/observations.csv" target=_blank rel=noopener>MaxQuant 猪周期研究台：观测数据（带原表链接） ↗</a></li><li><span class="t">数据</span><a href="https://www.news.cn/20260929/cff0c89bfe6d43148a5d7e5c0e7992c0/c.html" target=_blank rel=noopener>“十五五”生猪产业规划报道（新华网） ↗</a></li><li><span class="t">数据</span><a href="https://www.genusplc.com/media/glah32tg/genus-annual-report-2025.pdf" target=_blank rel=noopener>Genus（种猪公司 PIC 母公司）2025 年报 ↗</a></li><li><span class="t">数据</span><a href="https://d202480025-code.github.io/hog-cycle-value/data/annual_cost_center.csv">本站：年度价格与成本中枢（CSV）</a></li><li><span class="t">数据</span><a href="https://d202480025-code.github.io/hog-cycle-value/data/monthly_hog_price.csv">本站：月度活猪价（CSV）</a></li><li><span class="t">数据</span><a href="https://d202480025-code.github.io/hog-cycle-value/data/sows.csv">本站：能繁母猪（CSV）</a></li><li><span class="t">数据</span><a href="https://github.com/d202480025-code/hog-cycle-value/blob/main/REPORT.md" target=_blank rel=noopener>文字研究报告：每个参数怎么算 ↗</a></li></ul></div></section></main>
+<footer>研究记录，不构成投资建议。<b>持股声明</b>：截至 2026 年 12 月 7 日，作者持有文中示例公司（某头部猪企）的股票。本研究可能存在利益冲突，请读者独立判断。配套文字报告：<a href="https://github.com/d202480025-code/hog-cycle-value/blob/main/REPORT.md" target=_blank rel=noopener>REPORT.md ↗</a>。数据每日自动更新，最近一次：<span id="updated">—</span>。</footer><script>window.DATA={"updated": "2026-12-27", "price": [["2006-01", 7.4], ["2006-03", 6.68], ["2006-04", 6.21], ["2006-05", 5.96], ["2006-06", 6.08], ["2006-07", 6.47], ["2007-01", 9.55], ["2007-02", 9.2], ["2007-03", 8.91], ["2007-04", 9.02], ["2007-05", 10.2], ["2007-06", 11.37], ["2007-07", 13.12], ["2007-08", 14.27], ["2007-09", 13.6], ["2007-10", 13.21], ["2007-11", 14.13], ["2008-01", 16.5], ["2008-02", 16.7], ["2008-03", 16.83], ["2008-04", 16.87], ["2008-06", 15.35], ["2008-12", 12.91], ["2009-01", 13.41], ["2009-03", 11.63], ["2009-11", 11.4], ["2009-12", 12.09], ["2010-01", 12.05], ["2010-02", 11.14], ["2010-04", 9.53], ["2010-05", 9.62], ["2010-07", 11.14], ["2010-10", 12.78], ["2011-01", 13.88], ["2011-06", 17.54], ["2011-09", 19.68], ["2011-10", 18.93], ["2011-11", 17.35], ["2011-12", 17.15], ["2012-01", 17.65], ["2012-03", 15.83], ["2012-04", 14.8], ["2012-05", 14.25], ["2012-06", 14.05], ["2012-07", 14.0], ["2012-08", 14.28], ["2012-09", 14.89], ["2012-10", 14.85], ["2012-11", 14.83], ["2012-12", 15.83], ["2013-01", 17.04], ["2013-03", 14.07], ["2013-04", 12.8], ["2013-05", 12.82], ["2013-06", 14.1], ["2013-07", 14.61], ["2013-08", 15.7], ["2013-09", 16.04], ["2013-10", 15.86], ["2013-11", 15.77], ["2014-01", 14.46], ["2014-02", 13.11], ["2014-03", 12.05], ["2014-04", 11.12], ["2014-05", 12.79], ["2014-06", 13.06], ["2014-07", 13.34], ["2014-08", 14.56], ["2014-09", 14.88], ["2014-10", 14.42], ["2014-11", 14.09], ["2014-12", 13.81], ["2015-01", 13.38], ["2015-02", 12.71], ["2015-03", 12.27], ["2015-04", 12.91], ["2015-05", 13.92], ["2015-06", 14.72], ["2015-07", 16.59], ["2015-08", 18.12], ["2015-09", 17.94], ["2015-10", 17.1], ["2015-11", 16.43], ["2015-12", 16.68], ["2016-01", 17.62], ["2016-02", 18.37], ["2016-03", 18.9], ["2016-04", 19.84], ["2016-05", 20.45], ["2016-06", 20.41], ["2016-07", 19.03], ["2016-08", 18.62], ["2016-09", 18.36], ["2016-10", 17.06], ["2016-11", 16.98], ["2016-12", 17.46], ["2017-01", 18.22], ["2017-02", 17.78], ["2017-03", 16.71], ["2017-04", 16.0], ["2017-05", 14.63], ["2017-06", 13.78], ["2017-07", 13.96], ["2017-08", 14.42], ["2017-09", 14.75], ["2017-10", 14.52], ["2017-11", 14.47], ["2017-12", 15.07], ["2018-01", 15.25], ["2018-02", 14.06], ["2018-03", 11.91], ["2018-04", 10.93], ["2018-05", 10.57], ["2018-06", 11.32], ["2018-07", 12.02], ["2018-08", 13.36], ["2018-09", 14.14], ["2018-10", 14.1], ["2018-11", 13.87], ["2018-12", 13.95], ["2019-01", 13.12], ["2019-02", 12.55], ["2019-03", 14.35], ["2019-04", 15.02], ["2019-05", 14.98], ["2019-06", 15.94], ["2019-07", 17.68], ["2019-08", 21.89], ["2019-09", 26.83], ["2019-10", 33.34], ["2019-11", 34.89], ["2019-12", 33.28], ["2020-01", 35.38], ["2020-02", 37.11], ["2020-03", 36.19], ["2020-04", 33.7], ["2020-05", 29.83], ["2020-06", 31.48], ["2020-07", 36.25], ["2020-08", 37.15], ["2020-09", 35.8], ["2020-10", 31.4], ["2020-11", 29.71], ["2020-12", 33.14], ["2021-01", 35.8], ["2021-02", 31.88], ["2021-03", 28.71], ["2021-04", 24.18], ["2021-05", 19.98], ["2021-06", 15.66], ["2021-07", 15.8], ["2021-08", 15.26], ["2021-09", 13.46], ["2021-10", 13.07], ["2021-11", 17.3], ["2021-12", 17.59], ["2022-01", 15.55], ["2022-02", 14.06], ["2022-03", 12.76], ["2022-04", 13.4], ["2022-05", 15.3], ["2022-06", 16.57], ["2022-07", 22.18], ["2022-08", 21.68], ["2022-09", 23.47], ["2022-10", 26.64], ["2022-11", 25.82], ["2022-12", 21.22], ["2023-01", 16.31], ["2023-02", 15.18], ["2023-03", 15.6], ["2023-04", 14.67], ["2023-05", 14.56], ["2023-06", 14.39], ["2023-07", 14.35], ["2023-08", 17.02], ["2023-09", 16.77], ["2023-10", 15.9], ["2023-11", 15.11], ["2023-12", 14.83], ["2024-01", 14.52], ["2024-02", 15.24], ["2024-03", 14.95], ["2024-04", 15.35], ["2024-05", 15.59], ["2024-06", 18.15], ["2024-07", 18.65], ["2024-08", 20.35], ["2024-09", 19.7], ["2024-10", 18.25], ["2024-11", 17.33], ["2024-12", 16.64], ["2025-01", 16.61], ["2025-02", 16.0], ["2025-03", 15.36], ["2025-04", 15.2], ["2025-05", 15.01], ["2025-06", 14.66], ["2025-07", 14.91], ["2025-08", 14.35], ["2025-09", 13.81], ["2025-10", 12.57], ["2025-11", 12.55], ["2025-12", 12.17], ["2026-01", 13.07], ["2026-02", 12.82], ["2026-03", 11.25], ["2026-04", 10.07], ["2026-05", 10.15], ["2026-06", 10.09], ["2026-07", 11.2], ["2026-08", 11.36], ["2026-09", 11.42], ["2026-10", 10.77], ["2026-11", 10.03]], "sows": [["2010-12", 4854.86], ["2011-12", 4911.58], ["2012-12", 5043.2], ["2013-12", 5132.3], ["2014-12", 4962.5], ["2015-12", 4693.0], ["2016-12", 4456.0], ["2017-12", 4472.0], ["2018-12", 4261.0], ["2019-03", 3801.0], ["2019-12", 3080.0], ["2020-03", 3381.0], ["2020-06", 3629.0], ["2020-09", 3822.0], ["2020-12", 4161.0], ["2021-03", 4318.0], ["2021-06", 4564.0], ["2021-09", 4459.0], ["2021-10", 4348.0], ["2021-11", 4296.0], ["2021-12", 4329.0], ["2022-01", 4290.0], ["2022-02", 4268.0], ["2022-03", 4185.0], ["2022-04", 4177.0], ["2022-05", 4192.0], ["2022-06", 4277.0], ["2022-07", 4298.0], ["2022-08", 4324.0], ["2022-09", 4362.0], ["2022-10", 4379.0], ["2022-11", 4388.0], ["2022-12", 4390.0], ["2023-01", 4367.0], ["2023-02", 4343.0], ["2023-03", 4305.0], ["2023-04", 4284.0], ["2023-05", 4258.0], ["2023-06", 4296.0], ["2023-07", 4271.0], ["2023-08", 4241.0], ["2023-09", 4240.0], ["2023-10", 4210.0], ["2023-11", 4158.0], ["2023-12", 4142.0], ["2024-01", 4067.0], ["2024-02", 4042.0], ["2024-03", 3992.0], ["2024-04", 3986.0], ["2024-05", 3996.0], ["2024-06", 4038.0], ["2024-07", 4041.0], ["2024-08", 4036.0], ["2024-09", 4062.0], ["2024-10", 4073.0], ["2024-11", 4080.0], ["2024-12", 4078.0], ["2025-01", 4062.0], ["2025-02", 4066.0], ["2025-03", 4039.0], ["2025-04", 4038.0], ["2025-05", 4042.0], ["2025-06", 4043.0], ["2025-07", 4042.0], ["2025-08", 4038.0], ["2025-09", 4035.0], ["2025-10", 3990.0], ["2025-12", 3961.0], ["2026-03", 3904.0], ["2026-06", 3780.0], ["2026-09", 3602.0]], "ratio": [["2004-12", 6.32], ["2005-01", 6.77], ["2005-02", 6.65], ["2005-03", 6.63], ["2005-05", 6.19], ["2005-07", 6.11], ["2005-08", 5.95], ["2005-09", 5.87], ["2005-10", 5.29], ["2005-11", 5.23], ["2005-12", 5.5], ["2006-02", 5.6], ["2006-03", 5.22], ["2006-05", 4.5], ["2006-06", 4.37], ["2006-07", 4.56], ["2006-08", 5.01], ["2006-09", 5.52], ["2006-10", 5.75], ["2006-11", 5.95], ["2006-12", 6.2], ["2007-01", 6.37], ["2007-02", 6.09], ["2007-03", 5.79], ["2007-04", 5.86], ["2007-05", 6.58], ["2007-06", 6.98], ["2007-07", 7.96], ["2007-08", 8.6], ["2007-09", 8.14], ["2007-10", 7.96], ["2007-11", 8.36], ["2008-01", 9.0], ["2008-03", 9.52], ["2009-01", 8.7], ["2009-03", 7.5], ["2009-11", 6.3], ["2009-12", 6.5], ["2010-01", 6.4], ["2010-02", 5.9], ["2010-03", 5.2], ["2010-04", 4.8], ["2010-05", 4.7], ["2010-06", 4.6], ["2010-07", 5.3], ["2010-08", 5.8], ["2010-09", 5.9], ["2010-10", 6.2], ["2010-12", 6.5], ["2011-01", 6.6], ["2011-02", 6.7], ["2011-03", 6.8], ["2011-04", 6.9], ["2011-05", 7.0], ["2011-06", 7.7], ["2011-07", 8.1], ["2011-08", 8.09], ["2011-10", 7.73], ["2011-11", 7.26], ["2011-12", 7.27], ["2012-01", 7.51], ["2012-02", 7.28], ["2012-03", 6.68], ["2012-04", 6.12], ["2012-05", 5.8], ["2012-06", 5.6], ["2012-07", 5.58], ["2012-08", 5.6], ["2012-09", 5.79], ["2012-10", 5.92], ["2012-11", 6.1], ["2012-12", 6.54], ["2013-01", 6.98], ["2013-02", 6.57], ["2013-03", 5.72], ["2013-04", 5.22], ["2013-05", 5.28], ["2013-06", 5.76], ["2013-07", 5.89], ["2013-08", 6.31], ["2013-10", 6.45], ["2014-04", 4.72], ["2014-05", 5.31], ["2014-06", 5.29], ["2014-07", 5.2], ["2014-08", 5.49], ["2014-09", 5.52], ["2014-10", 5.52], ["2014-11", 5.61], ["2014-12", 5.59], ["2015-01", 5.51], ["2015-02", 5.27], ["2015-03", 5.07], ["2015-04", 5.29], ["2015-05", 5.66], ["2015-06", 5.96], ["2015-07", 6.72], ["2015-08", 7.37], ["2015-09", 7.56], ["2015-10", 7.67], ["2015-11", 7.71], ["2015-12", 7.79], ["2016-01", 8.39], ["2016-02", 8.78], ["2016-03", 9.28], ["2016-04", 10.04], ["2016-05", 10.39], ["2016-06", 10.06], ["2016-07", 9.02], ["2016-08", 8.97], ["2016-09", 8.99], ["2016-10", 8.76], ["2016-11", 8.75], ["2016-12", 8.95], ["2017-01", 9.59], ["2017-02", 9.56], ["2017-03", 9.13], ["2017-04", 8.63], ["2017-05", 7.78], ["2017-06", 7.25], ["2017-07", 7.18], ["2017-08", 7.36], ["2017-09", 7.51], ["2017-11", 7.44], ["2017-12", 7.74], ["2018-01", 7.71], ["2018-02", 7.0], ["2018-03", 5.8], ["2018-04", 5.3], ["2018-05", 5.18], ["2018-06", 5.18], ["2018-07", 5.93], ["2018-08", 5.93], ["2018-09", 6.93], ["2018-10", 6.74], ["2018-11", 6.74], ["2018-12", 6.72], ["2019-01", 6.36], ["2019-02", 6.13], ["2019-03", 7.11], ["2019-04", 7.48], ["2019-05", 7.36], ["2019-06", 7.65], ["2019-07", 8.4], ["2019-08", 10.32], ["2019-09", 12.59], ["2019-12", 15.85], ["2020-01", 16.93], ["2020-02", 17.42], ["2020-03", 17.07], ["2020-04", 15.72], ["2020-05", 13.5], ["2020-06", 14.05], ["2020-07", 15.69], ["2020-08", 15.29], ["2020-09", 14.61], ["2020-10", 12.56], ["2020-11", 11.56], ["2020-12", 12.65], ["2021-01", 12.7], ["2021-02", 10.81], ["2021-03", 9.6], ["2021-04", 8.66], ["2021-05", 7.37], ["2021-06", 5.69], ["2021-07", 5.82], ["2021-08", 5.66], ["2021-09", 5.05], ["2021-10", 5.34], ["2021-11", 6.51], ["2021-12", 6.49], ["2022-01", 5.77], ["2022-02", 5.13], ["2022-03", 4.67], ["2022-04", 4.85], ["2022-05", 5.42], ["2022-06", 5.82], ["2022-07", 7.71], ["2022-08", 7.77], ["2022-09", 8.43], ["2022-10", 9.47], ["2022-11", 8.71], ["2022-12", 7.02], ["2023-01", 5.68], ["2023-02", 5.07], ["2023-03", 5.33], ["2023-04", 5.13], ["2023-05", 5.17], ["2023-06", 5.08], ["2023-07", 4.96], ["2023-08", 5.87], ["2023-09", 5.74], ["2023-10", 5.64], ["2023-11", 5.52], ["2023-12", 5.58], ["2024-01", 5.82], ["2024-02", 6.1], ["2024-03", 6.04], ["2024-04", 6.32], ["2024-05", 6.55], ["2024-06", 7.47], ["2024-07", 7.57], ["2024-08", 8.44], ["2024-09", 8.22], ["2024-10", 7.92], ["2024-11", 7.63], ["2024-12", 7.73], ["2025-01", 7.81], ["2025-02", 7.32], ["2025-03", 6.83], ["2025-04", 6.69], ["2025-05", 6.38], ["2025-06", 6.16], ["2025-07", 6.18], ["2025-08", 5.94], ["2025-09", 5.89], ["2025-10", 5.37], ["2025-11", 5.44], ["2025-12", 5.2], ["2026-01", 5.59], ["2026-02", 5.59], ["2026-03", 4.47], ["2026-04", 4.03], ["2026-05", 4.08], ["2026-06", 3.96], ["2026-07", 4.52], ["2026-08", 4.48], ["2026-09", 4.56], ["2026-10", 3.84], ["2026-11", 4.18]], "annual": [{"year": 2006, "price": 7.83, "scale": 6.97, "backyard": null, "months": 12}, {"year": 2007, "price": 13.02, "scale": 9.48, "backyard": null, "months": 12}, {"year": 2008, "price": 14.29, "scale": 11.51, "backyard": null, "months": 12}, {"year": 2009, "price": 11.22, "scale": 10.06, "backyard": 10.45, "months": 12}, {"year": 2010, "price": 11.75, "scale": 10.49, "backyard": 11.21, "months": 12}, {"year": 2011, "price": 17.11, "scale": 13.05, "backyard": 13.99, "months": 12}, {"year": 2012, "price": 14.95, "scale": 13.79, "backyard": 15.5, "months": 12}, {"year": 2013, "price": 14.86, "scale": 13.96, "backyard": 16.03, "months": 12}, {"year": 2014, "price": 13.44, "scale": 13.56, "backyard": 15.88, "months": 12}, {"year": 2015, "price": 15.37, "scale": 13.54, "backyard": 15.8, "months": 12}, {"year": 2016, "price": 18.54, "scale": 15.09, "backyard": 17.33, "months": 12}, {"year": 2017, "price": 15.15, "scale": 14.2, "backyard": 16.63, "months": 12}, {"year": 2018, "price": 12.91, "scale": 12.83, "backyard": 15.29, "months": 12}, {"year": 2019, "price": 21.0, "scale": 14.37, "backyard": 16.38, "months": 12}, {"year": 2020, "price": 33.17, "scale": 21.06, "backyard": 23.63, "months": 12}, {"year": 2021, "price": 16.92, "scale": 18.55, "backyard": 19.08, "months": 9}, {"year": 2022, "price": 19.05, "scale": 15.62, "backyard": 16.6, "months": 12}, {"year": 2023, "price": 15.39, "scale": 16.08, "backyard": 17.23, "months": 12}, {"year": 2024, "price": 17.06, "scale": 14.86, "backyard": 15.88, "months": 12}, {"year": 2025, "price": 15.26, "scale": 14.78, "backyard": 15.02, "months": 8}], "piglet": [["2006-05", 6.98], ["2006-06", 6.84], ["2006-07", 7.05], ["2006-08", 8.31], ["2007-01", 12.12], ["2007-02", 12.26], ["2007-03", 12.68], ["2007-04", 13.31], ["2007-05", 15.09], ["2007-06", 17.17], ["2007-07", 20.11], ["2007-08", 24.09], ["2007-09", 23.7], ["2007-10", 22.62], ["2007-11", 23.84], ["2008-01", 29.66], ["2008-02", 30.62], ["2008-03", 35.29], ["2008-04", 38.23], ["2008-06", 34.55], ["2008-12", 19.43], ["2009-01", 20.06], ["2009-03", 19.75], ["2009-11", 17.39], ["2009-12", 17.55], ["2010-01", 17.41], ["2010-02", 16.6], ["2010-04", 14.78], ["2010-07", 15.77], ["2010-10", 18.21], ["2011-06", 31.11], ["2011-10", 35.84], ["2011-12", 29.43], ["2012-01", 30.21], ["2012-03", 32.81], ["2012-04", 32.24], ["2012-05", 31.56], ["2012-06", 30.55], ["2012-07", 29.69], ["2012-08", 28.74], ["2012-09", 28.82], ["2012-10", 27.72], ["2012-11", 25.86], ["2012-12", 26.06], ["2013-01", 27.41], ["2013-03", 26.9], ["2013-04", 25.26], ["2013-05", 24.89], ["2013-06", 27.09], ["2013-07", 28.44], ["2013-08", 29.71], ["2013-09", 29.87], ["2013-10", 28.3], ["2013-11", 26.43], ["2014-01", 24.36], ["2014-02", 23.22], ["2014-03", 22.76], ["2014-04", 21.84], ["2014-05", 22.99], ["2014-06", 23.79], ["2014-07", 23.55], ["2014-08", 24.29], ["2014-09", 24.53], ["2014-10", 23.2], ["2014-11", 21.38], ["2014-12", 20.14], ["2015-01", 19.29], ["2015-02", 19.21], ["2015-03", 20.09], ["2015-04", 23.07], ["2015-05", 25.75], ["2015-06", 27.54], ["2015-07", 30.65], ["2015-08", 34.22], ["2015-09", 34.29], ["2015-10", 31.99], ["2015-11", 29.84], ["2015-12", 29.55], ["2016-01", 32.18], ["2016-02", 35.05], ["2016-03", 40.77], ["2016-04", 47.3], ["2016-05", 51.01], ["2016-06", 52.39], ["2016-07", 49.11], ["2016-08", 47.06], ["2016-09", 45.7], ["2016-10", 41.74], ["2016-11", 39.06], ["2016-12", 38.88], ["2017-01", 41.01], ["2017-02", 42.69], ["2017-03", 43.64], ["2017-04", 42.97], ["2017-05", 39.67], ["2017-06", 36.2], ["2017-07", 35.56], ["2017-08", 34.9], ["2017-09", 34.24], ["2017-10", 32.7], ["2017-11", 30.89], ["2017-12", 30.5], ["2018-01", 30.6], ["2018-02", 29.84], ["2018-03", 27.64], ["2018-04", 25.92], ["2018-05", 24.08], ["2018-06", 24.0], ["2018-07", 24.27], ["2018-08", 25.37], ["2018-09", 25.62], ["2018-10", 24.68], ["2018-11", 23.36], ["2018-12", 22.63], ["2019-01", 22.0], ["2019-02", 23.04], ["2019-03", 30.35], ["2019-04", 36.45], ["2019-05", 38.11], ["2019-06", 39.77], ["2019-07", 42.61], ["2019-08", 47.07], ["2019-09", 55.87], ["2019-10", 68.28], ["2019-11", 77.75], ["2019-12", 75.41], ["2020-01", 77.49], ["2020-02", 81.7], ["2020-03", 91.28], ["2020-04", 98.95], ["2020-05", 96.28], ["2020-06", 96.14], ["2020-07", 104.27], ["2020-08", 108.64], ["2020-09", 106.63], ["2020-10", 93.99], ["2020-11", 83.27], ["2020-12", 82.6], ["2021-01", 89.19], ["2021-02", 90.84], ["2021-03", 93.27], ["2021-04", 87.18], ["2021-05", 74.15], ["2021-06", 55.39], ["2021-07", 44.4], ["2021-08", 38.74], ["2021-09", 30.47], ["2021-10", 23.25], ["2021-11", 26.27], ["2021-12", 27.98], ["2022-01", 26.55], ["2022-02", 25.41], ["2022-03", 24.24], ["2022-04", 25.77], ["2022-05", 31.55], ["2022-06", 36.34], ["2022-07", 43.99], ["2022-08", 44.61], ["2022-09", 44.11], ["2022-10", 45.62], ["2022-11", 46.03], ["2022-12", 41.0], ["2023-01", 34.86], ["2023-02", 34.06], ["2023-03", 37.72], ["2023-04", 36.89], ["2023-05", 36.55], ["2023-06", 34.97], ["2023-07", 31.88], ["2023-08", 32.85], ["2023-09", 31.4], ["2023-10", 27.53], ["2023-11", 24.24], ["2023-12", 23.26], ["2024-01", 23.22], ["2024-02", 28.23], ["2024-03", 32.11], ["2024-04", 36.73], ["2024-05", 38.7], ["2024-06", 43.58], ["2024-07", 43.92], ["2024-08", 44.27], ["2024-09", 41.45], ["2024-10", 36.37], ["2024-11", 34.42], ["2024-12", 33.17], ["2025-01", 33.97], ["2025-02", 36.21], ["2025-03", 37.24], ["2025-04", 39.16], ["2025-05", 39.14], ["2025-06", 37.25], ["2025-07", 35.73], ["2025-08", 33.63], ["2025-09", 30.06], ["2025-10", 25.8], ["2025-11", 24.25], ["2025-12", 23.39], ["2026-01", 24.99], ["2026-02", 27.57], ["2026-03", 26.49], ["2026-04", 23.5], ["2026-05", 23.35], ["2026-06", 22.54], ["2026-07", 22.64], ["2026-08", 21.91], ["2026-09", 20.51], ["2026-10", 18.72]], "ratio_switch": "2021-04", "cpi_index": {"2004": 0.6411, "2005": 0.6525, "2006": 0.6632, "2007": 0.6952, "2008": 0.7364, "2009": 0.731, "2010": 0.7543, "2011": 0.7962, "2012": 0.817, "2013": 0.8384, "2014": 0.8545, "2015": 0.8668, "2016": 0.8842, "2017": 0.8982, "2018": 0.9168, "2019": 0.9434, "2020": 0.9662, "2021": 0.9757, "2022": 0.9949, "2023": 0.9972, "2024": 0.9994, "2025": 1.0}, "cpi_base_year": 2025, "sow_regimes": [{"from": "2021-09", "to": "2024-02", "normal": 4100, "green": [95, 105], "yellow": [90, 110], "src": "https://fgs.moa.gov.cn/flfg/202109/t20210923_6377327.htm"}, {"from": "2024-03", "to": "2026-04", "normal": 3900, "green": [92, 105], "yellow": [85, 110], "src": "https://xmsyj.moa.gov.cn/gzdt/202402/t20240229_6449331.htm"}, {"from": "2026-05", "to": null, "normal": 3750, "green": [92, 103], "yellow": [88, 106], "src": "https://www.agri.cn/zx/hxgg/202605/t20260514_8836581.htm"}], "kpi": {"price": ["2026-11", 10.03], "sows": ["2026-09", 3602.0, "-10.7"], "ratio": ["2026-11", 4.18], "piglet": ["2026-12-10 周价", 16.67]}};</script><script>// 猪周期估值台：图表 + 估值计算器。纯原生 JS，无外部依赖。
+const $ = (s, el = document) => el.querySelector(s);
+const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+const fmt = (v, d = 1) => (v == null || isNaN(v) ? "—" : Number(v).toFixed(d));
+
+/* ---------- 标签页 ---------- */
+function show(id) {
+  const secs = $$("main>section");
+  if (!secs.some(s => s.id === id)) id = secs[0].id;
+  secs.forEach(s => s.classList.toggle("on", s.id === id));
+  $$("nav a").forEach(a => a.classList.toggle("on", a.getAttribute("href") === "#" + id));
+}
+addEventListener("hashchange", () => { show(location.hash.slice(1)); scrollTo(0, 0); });
+show(location.hash.slice(1));
+
+/* ---------- 折线图（SVG） ---------- */
+function lineChart(el, series, opt = {}) {
+  const W = 900, H = opt.h || 320, L = 46, R = 16, T = 16, B = 30;
+  const pts = series.flatMap(s => s.data.filter(d => d[1] != null));
+  if (!pts.length) return;
+  const xs = pts.map(d => d[0]), ys = pts.map(d => d[1]).concat(opt.hlines ? opt.hlines.map(h => h.y) : []);
+  const x0 = opt.x0 ?? Math.min(...xs), x1 = Math.max(...xs);
+  let y0 = opt.ymin ?? Math.floor(Math.min(...ys) * 0.95), y1 = opt.ymax ?? Math.ceil(Math.max(...ys) * 1.03);
+  const xb = opt.xbreak;  // {at: 年份, frac: 该年份之前占的宽度比例}
+  const sx = x => {
+    const PW = W - L - R;
+    if (!xb || xb.at <= x0 || xb.at >= x1) return L + (x - x0) / (x1 - x0 || 1) * PW;
+    return x <= xb.at ? L + (x - x0) / (xb.at - x0) * PW * xb.frac
+                      : L + PW * xb.frac + (x - xb.at) / (x1 - xb.at) * PW * (1 - xb.frac);
+  };
+  const sy = y => T + (1 - (y - y0) / (y1 - y0 || 1)) * (H - T - B);
+  let g = "";
+  const ticks = 5;
+  for (let i = 0; i <= ticks; i++) {
+    const v = y0 + (y1 - y0) * i / ticks, y = sy(v);
+    g += `<line x1="${L}" x2="${W - R}" y1="${y}" y2="${y}" class="grid"/><text x="${L - 8}" y="${y + 4}" class="ax" text-anchor="end">${fmt(v, opt.yd ?? 0)}</text>`;
+  }
+  const yStep = Math.max(1, Math.round((x1 - x0) / 8));
+  for (let yr = Math.ceil(x0); yr <= x1; yr += (xb && yr < xb.at ? (xb.step || 2) : xb ? 1 : yStep)) {
+    g += `<text x="${sx(yr)}" y="${H - 8}" class="ax" text-anchor="middle">${yr}</text>`;
+    if (xb && yr >= xb.at) g += `<line x1="${sx(yr)}" x2="${sx(yr)}" y1="${T}" y2="${H - B}" class="grid" opacity=".5"/>`;
+  }
+  if (xb) g += `<line x1="${sx(xb.at)}" x2="${sx(xb.at)}" y1="${T}" y2="${H - B}" stroke="currentColor" opacity=".35" stroke-dasharray="1 3"/><text x="${sx(xb.at) - 4}" y="${H - B - 6}" class="ax" text-anchor="end">← 横轴压缩</text>`;
+  (opt.vmarks || []).forEach(v => { g += `<line x1="${sx(v.x)}" x2="${sx(v.x)}" y1="${T}" y2="${H - B}" class="hl"/><text x="${sx(v.x) + 4}" y="${T + 12}" class="ax">${v.label}</text>`; });
+  (opt.points || []).forEach(p => { g += `<circle cx="${sx(p[0])}" cy="${sy(p[1])}" r="2.6" fill="currentColor"/><text x="${sx(p[0])}" y="${sy(p[1]) - 7}" class="ax" text-anchor="middle">${p[2]}</text>`; });
+  (opt.bands || []).forEach(b => {
+    const bx0 = sx(Math.max(b.x0, x0)), bx1 = sx(Math.min(b.x1, x1));
+    if (bx1 <= bx0) return;
+    const by0 = sy(Math.min(b.y1, y1)), by1 = sy(Math.max(b.y0, y0));
+    g += `<rect x="${bx0}" y="${by0}" width="${bx1 - bx0}" height="${Math.max(0, by1 - by0)}" fill="${b.color}" opacity="${b.op ?? 0.16}"/>`;
+    if (b.label) g += `<text x="${bx0 + 4}" y="${T + 12}" class="ax">${b.label}</text>`;
+  });
+  (opt.hlines || []).forEach(h => {
+    g += `<line x1="${L}" x2="${W - R}" y1="${sy(h.y)}" y2="${sy(h.y)}" class="hl"/><text x="${W - R - 4}" y="${sy(h.y) - 5}" class="ax" text-anchor="end">${h.label}</text>`;
+  });
+  series.forEach(s => {
+    let d = "", pen = false;
+    let px = null;
+    s.data.forEach(([x, y], i) => {
+      if (y == null) { pen = false; return; }
+      if (opt.gap && px != null && x - px > opt.gap) pen = false;   // 缺数据的月份断开
+      px = x;
+      if (s.step && pen) d += `H${sx(x)}`;
+      d += `${pen ? "L" : "M"}${sx(x)},${sy(y)}`; pen = true;
+      if (s.step) d += `H${sx(x + 1)}`;
+    });
+    g += `<path d="${d}" fill="none" stroke="${s.color}" stroke-width="${s.w || 2}" ${s.dash ? `stroke-dasharray="${s.dash}"` : ""}/>`;
+  });
+  el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img">${g}</svg>` +
+    `<div class="legend">${series.map(s => `<span><i style="background:${s.color}"></i>${s.name}</span>`).join("")}</div>`;
+}
+const ym = k => +k.slice(0, 4) + (+k.slice(5, 7) - 0.5) / 12;
+
+/* ---------- 数据 ---------- */
+(window.DATA ? Promise.resolve(window.DATA) : fetch("data.json").then(r => r.json())).then(D => {
+  $("#updated").textContent = D.updated;
+  const k = D.kpi;
+  $("#k-price").textContent = fmt(k.price[1], 2); $("#k-price-t").textContent = k.price[0];
+  $("#k-ratio").textContent = fmt(k.ratio[1], 2); $("#k-ratio-t").textContent = k.ratio[0];
+  $("#k-sows").textContent = Math.round(k.sows[1]).toLocaleString(); $("#k-sows-t").textContent = `${k.sows[0]} · 同比 ${k.sows[2] || "—"}%`;
+  if (k.piglet) { $("#k-piglet").textContent = fmt(k.piglet[1], 2); $("#k-piglet-t").textContent = k.piglet[0]; }
+
+  const A = D.annual, CI = D.cpi_index || {}, BY = D.cpi_base_year;
+  // 实际价格：按 CPI 换算成 BY 年物价；还没有全年 CPI 的年份按 BY 年计
+  const defl = (y, v) => v == null ? null : v / (CI[String(y)] ?? 1);
+  const PATH = [[2026, 13.9], [2028, 13.6], [2031, 13.2], [2035, 12.98]];  // 只画到 2035，后段见计算器
+  function drawCenter(real) {
+    const f = real ? defl : (y, v) => v;
+    const S = [
+      { name: real ? `月度活猪价（按 ${BY} 年物价）` : "月度活猪价（集贸，当年价）", color: "#5aa9ff", w: 1.6, data: D.price.map(([m, v]) => [ym(m), f(+m.slice(0, 4), v)]) },
+      { name: "散户完全成本（年度，长期价格中枢）", color: "#f5b041", step: true, w: 2.4, data: A.map(a => [a.year, f(a.year, a.backyard)]) },
+      { name: "规模场完全成本（年度）", color: "#3ecf8e", step: true, dash: "5 4", data: A.map(a => [a.year, f(a.year, a.scale)]) },
+    ];
+    if (real) S.push({ name: "估值用的长期猪价路径（不变价，基准）", color: "#c0392b", dash: "2 4", w: 2, data: PATH });
+    lineChart($("#chart-center"), S, { ymin: 4, h: 360 });
+    $$("[data-real]").forEach(b => b.classList.toggle("on", (b.dataset.real === "1") === real));
+    const rows = [[2010, 2017], [2021, 2025]].map(([a, b]) => {
+      const s = A.filter(x => x.year >= a && x.year <= b && x.backyard);
+      const p = s.reduce((t, x) => t + f(x.year, x.price), 0) / s.length, c = s.reduce((t, x) => t + f(x.year, x.backyard), 0) / s.length;
+      return `<tr><td>${a}–${b}</td><td>${fmt(p, 2)}</td><td>${fmt(c, 2)}</td><td><b>${fmt(p / c, 2)}</b></td></tr>`;
+    });
+    $("#center-table").innerHTML = rows.join("");
+    $("#center-unit").textContent = real ? `元/kg，按 ${BY} 年物价` : "元/kg，当年价";
+  }
+  $$("[data-real]").forEach(b => b.onclick = () => drawCenter(b.dataset.real === "1"));
+  drawCenter(true);
+
+  // 能繁母猪：全部历史 + 三版调控方案的绿/黄/红区（按月份切换）
+  const bands = [];
+  const end = ym(D.sows[D.sows.length - 1][0]) + 0.3;
+  (D.sow_regimes || []).forEach(g => {
+    const a = ym(g.from) - 1 / 24, b = g.to ? ym(g.to) + 1 / 24 : end, N = g.normal / 100;
+    bands.push({ x0: a, x1: b, y0: 0, y1: 1e5, color: "#e74c3c", op: 0.10 });
+    bands.push({ x0: a, x1: b, y0: g.yellow[0] * N, y1: g.yellow[1] * N, color: "#f1c40f", op: 0.22 });
+    bands.push({ x0: a, x1: b, y0: g.green[0] * N, y1: g.green[1] * N, color: "#2ecc71", op: 0.28 });
+    bands.push({ x0: a, x1: b, y0: g.normal - 4, y1: g.normal + 4, color: "#2e7d32", op: 0.9 });
+  });
+  const sw = D.sows.map(([m, v]) => [ym(m), v]);
+  lineChart($("#chart-sows"), [
+    { name: "能繁母猪存栏（万头；2021 年前为年末/季末数）", color: "#1f2328", w: 2, data: sw },
+  ], { bands, ymin: 2800, ymax: 5400, h: 400, xbreak: { at: 2021, frac: 0.40, step: 1 },
+       points: D.sows.filter(([m]) => m < "2021-01" || (m >= "2021-06" && /-(03|06|09|12)$/.test(m))).map(([m, v]) => [ym(m), v, Math.round(v)]) });
+  // 区间数值表
+  const fmt0 = x => Math.round(x).toLocaleString();
+  $("#sow-zones").innerHTML = (D.sow_regimes || []).map(g => {
+    const N = g.normal / 100, c = x => fmt0(x * N);
+    return `<tr><td>${g.from}${g.to ? " 至 " + g.to : " 起（现行）"}</td><td><b>${g.normal.toLocaleString()}</b></td>
+      <td>${c(g.green[0])}–${c(g.green[1])}<br><span class="note">${g.green[0]}%–${g.green[1]}%</span></td>
+      <td>${c(g.yellow[0])}–${c(g.green[0])}，${c(g.green[1])}–${c(g.yellow[1])}<br><span class="note">${g.yellow[0]}%–${g.green[0]}%，${g.green[1]}%–${g.yellow[1]}%</span></td>
+      <td>低于 ${c(g.yellow[0])} 或高于 ${c(g.yellow[1])}<br><span class="note">&lt;${g.yellow[0]}%，&gt;${g.yellow[1]}%</span></td></tr>`;
+  }).join("");
+  const cur = (D.sow_regimes || []).slice(-1)[0];
+  if (cur) $("#k-sows-t").textContent += ` · 正常保有量 ${cur.normal.toLocaleString()} 的 ${fmt(k.sows[1] / cur.normal * 100, 1)}%`;
+  lineChart($("#chart-ratio"), [{ name: "猪粮比", color: "#5aa9ff", data: D.ratio.map(([m, v]) => [ym(m), v]) }],
+    { ymin: 3, yd: 1, gap: 0.2, h: 340, vmarks: D.ratio_switch ? [{ x: ym(D.ratio_switch), label: "← 集贸口径 | 发改委口径 →" }] : [], hlines: [{ y: 5, label: "一级预警 5:1" }, { y: 7, label: "盈亏平衡约 7:1（2021 年预案）" }] });
+
+}).catch(() => { $("#updated").textContent = "数据加载失败（本地打开请用浏览器直接打开 docs/index.html 所在的网址）"; });
+
+/* ---------- 估值计算器 ---------- */
+const PRESETS = {
+  example: { H: 8190, W: 126.18, cost: 11.11, disc: 0, book: 765, minority: 3, shares: 56.998, price: 43,
+    a2028: 13.6, a2031: 13.2, a2040: 12.7, a2050: 12.2, trough: 0.5, loss: -1.0, peak: 1.5, r: 10, g: 1, pi: 2, debt: 0, cash: "" },
+  blank: { H: "", W: 120, cost: "", disc: 0, book: "", minority: 0, shares: "", price: "",
+    a2028: 13.6, a2031: 13.2, a2040: 12.7, a2050: 12.2, trough: 0.5, loss: -1.0, peak: 1.5, r: 10, g: 1, pi: 2, debt: 0, cash: "" },
+};
+const PATHS = { base: [13.6, 13.2, 12.7, 12.2], slow: [13.7, 13.5, 13.1, 12.8], fast: [13.6, 13.0, 12.3, 11.8] };
+
+function readP() {
+  const p = {};
+  $$("#calc input").forEach(i => p[i.name] = parseFloat(i.value));
+  return p;
+}
+function fill(p) { $$("#calc input").forEach(i => { if (p[i.name] !== undefined) i.value = p[i.name]; }); calc(); }
+
+function interp(anc, y) {
+  const ks = Object.keys(anc).map(Number).sort((a, b) => a - b);
+  if (y <= ks[0]) return anc[ks[0]];
+  for (let i = 0; i < ks.length - 1; i++)
+    if (y <= ks[i + 1]) return anc[ks[i]] + (anc[ks[i + 1]] - anc[ks[i]]) * (y - ks[i]) / (ks[i + 1] - ks[i]);
+  return anc[ks[ks.length - 1]];
+}
+
+// 与研究报告 tools/value.py 同一算法
+function value(p, rOverride) {
+  const r = (rOverride ?? p.r) / 100, g = p.g / 100, N = 80;
+  const pi = (p.pi || 0) / 100, inf = t => (1 + pi) ** t;   // 猪价、成本都按不变价填，这里统一乘上通胀
+  const kg = p.H * 1e4 * p.W;                      // 年出栏公斤数
+  const book = p.book * 1e8, sh = p.shares * 1e8;
+  const anc = { 2028: p.a2028, 2031: p.a2031, 2040: p.a2040, 2050: p.a2050 };
+  const m = y => interp(anc, y) - p.disc - p.cost; // 每公斤赚的钱
+  let v = 0, el = 0, parts = { trough: 0, peak: 0, near: 0, mid: 0, tail: 0 };
+  while (el < p.trough - 1e-9) {
+    const du = Math.min(1, p.trough - el); el += du;
+    const x = kg * p.loss * du * inf(el) / (1 + r) ** el; v += x; parts.trough += x;
+  }
+  let c = 0;
+  for (let t = 1; t <= N; t++) {
+    const y = 2026 + p.trough + t;
+    c = kg * m(y) - g * book;
+    const x = c * (1 + g) ** (t - 1) * inf(p.trough + t) / (1 + r) ** (p.trough + t);
+    v += x; if (y <= 2035.5) parts.near += x; else if (y <= 2050.5) parts.mid += x; else parts.tail += x;
+  }
+  const G = (1 + g) * (1 + pi) - 1;
+  const tv = r > G ? c * (1 + g) ** (N - 1) * inf(p.trough + N) * (1 + G) / (r - G) / (1 + r) ** (p.trough + N) : NaN; v += tv; parts.tail += tv;
+  const pk = kg * p.peak * inf(p.trough + 1) / (1 + r) ** (p.trough + 1); v += pk; parts.peak = pk;
+  const k = (1 - p.minority / 100) / sh;
+  Object.keys(parts).forEach(x => parts[x] *= k);
+  parts.debt = -(p.debt || 0) * 1e8 / sh;                    // 要另外偿还的有息负债，全部由股东承担
+  const troughLoss = p.loss < 0 ? -kg * p.loss * p.trough / 1e8 : 0; // 低谷累计亏损（亿元，未折现）
+  return { v: v * k + parts.debt, parts, m, troughLoss };
+}
+function irr(p) {
+  if (!(p.price > 0)) return null;
+  let lo = 1.5, hi = 40;
+  for (let i = 0; i < 60; i++) { const mid = (lo + hi) / 2; (value(p, mid).v > p.price) ? lo = mid : hi = mid; }
+  return (lo + hi) / 2;
+}
+function calc() {
+  const p = readP();
+  if (["H", "W", "cost", "book", "shares"].some(k => !(p[k] > 0))) { $("#out").innerHTML = `<p class="note">填入公司参数后自动计算。</p>`; return; }
+  const R = value(p), ir = irr(p);
+  const yrs = [2028, 2031, 2035, 2040, 2050];
+  $("#out").innerHTML = `
+  <div class="kpis two"><div class="kpi"><label>每股内在价值（要求 ${fmt(p.r, 1)}% 年回报）</label><div class="v">${fmt(R.v, 1)}<small>元/股</small></div><div class="s">按此价或更低买入，预期回报不低于 ${fmt(p.r, 1)}%</div></div>
+  <div class="kpi"><label>按当前价 ${p.price > 0 ? fmt(p.price, 2) : "—"} 元买入的预期年回报</label><div class="v">${ir == null ? "—" : fmt(ir, 1)}<small>%</small></div><div class="s">${ir == null ? "填入当前股价" : ir >= p.r ? "高于要求回报" : "低于要求回报"}</div></div></div>
+  <table><tr><th>年份</th>${yrs.map(y => `<th>${y}</th>`).join("")}</tr><tr><td>每公斤赚的钱 m</td>${yrs.map(y => `<td>${fmt(R.m(y), 2)}</td>`).join("")}</tr></table>
+  <table><tr><th>价值来自</th><th>低谷</th><th>低谷后高位</th><th>正常年份至 2035</th><th>2036–2050</th><th>2050 以后</th><th>扣负债</th></tr>
+  <tr><td>每股（元）</td><td>${fmt(R.parts.trough, 1)}</td><td>${fmt(R.parts.peak, 1)}</td><td>${fmt(R.parts.near, 1)}</td><td>${fmt(R.parts.mid, 1)}</td><td>${fmt(R.parts.tail, 1)}</td><td>${fmt(R.parts.debt, 1)}</td></tr></table>
+  ${p.cash > 0 ? `<p class="note">${R.troughLoss > p.cash ? "<b>⚠ 扛不过低谷：</b>" : "低谷检查："}低谷按你填的参数累计亏约 ${fmt(R.troughLoss, 0)} 亿元，可动用现金和未用授信 ${fmt(p.cash, 0)} 亿元。${R.troughLoss > p.cash ? "缺口要靠增发、卖资产或债务重组补，现有股东会被摊薄，上面的每股价值不再成立。" : "够用，但还要扣掉期间到期的债。"}</p>` : ""}
+  <table><tr><th>要求回报</th><th>8%</th><th>9%</th><th>10%</th><th>11%</th><th>12%</th></tr><tr><td>每股价值</td>${[8, 9, 10, 11, 12].map(x => `<td>${fmt(value(p, x).v, 1)}</td>`).join("")}</tr></table>`;
+}
+$$("#calc input").forEach(i => i.addEventListener("input", calc));
+$$("[data-preset]").forEach(b => b.addEventListener("click", () => fill(PRESETS[b.dataset.preset])));
+$$("[data-path]").forEach(b => b.addEventListener("click", () => {
+  const [a, b2, c, d] = PATHS[b.dataset.path]; fill({ a2028: a, a2031: b2, a2040: c, a2050: d });
+}));
+fill(PRESETS.example);
+</script></body></html>
